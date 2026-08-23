@@ -61,17 +61,20 @@ the level is generated. Step 1 = StartSeed, step 2 = first generation decision.
 
 ---
 
-## Stage 2: Floorplan Generation — 🔴 TODO
+## Stage 2: Floorplan Generation — 🟡 In Progress
 
-### Known Algorithm (from external research)
+### Known Algorithm (from external research + decompilation)
 
 Source: BorisTheBrave analysis + Florian Himsl video + decompilation
 
 #### Grid
 
-- **9×8 grid** (columns 0-8, rows 0-7)
-- Cells numbered with **units digit = x, tens digit = y**: 01, 12, 23, etc.
-- Column 0 (x=0) is **unused** — simplifies boundary checks
+- **9×8 grid** (columns 0-8, rows 0-7) — **CONFIRMED in decompilation**
+- Grid index formula: `y * 0xd + x` (13 columns per row, 0-indexed)
+  - Found in `0x009B0330`: `iVar5 = uVar3 * 0xd + uVar4` (line 33)
+  - Found in `0x009B0B00`: `local_140 * 0xd + local_144` (line 91)
+  - **13 = 9 + 4 padding** (column 0 unused + boundary padding)
+- Bounds check: `0xc < uVar4` or `0xc < uVar3` → invalid (max index 12)
 - Starting room is at **cell 35** (x=5, y=3 — center of grid)
 
 #### Room Count
@@ -86,17 +89,33 @@ room_count = random(2) + 5 + level * 2.6
 - Depths (stage 5-6): ~13-14 rooms
 - Later stages: more rooms
 
+**From decompilation:** `max_rooms` parameter passed to `generation_loop` (0x009B04D0)
+as `param_2`. The check `param_2 < 0x10` (16) determines starting room logic.
+Curse of the Labyrinth increases room count (80% more, max 45).
+
 #### BFS Expansion
 
-1. Place starting room (cell 35) on a queue
-2. For each cell in queue, loop over 4 cardinal directions (+10, -10, +1, -1):
-   - If neighbour already occupied → skip
-   - If neighbour has >1 filled neighbour → skip (prevents loops)
-   - If enough rooms already → skip
-   - 50% random chance → skip
-   - Otherwise: mark neighbour as room, add to queue
-3. Cells that don't add any neighbours = **dead ends** (used for special rooms)
-4. For maps needing >16 rooms: reseed starting room periodically
+**CONFIRMED from decompilation of 0x009B04D0 (generation_loop):**
+
+1. Place starting room via `place_room()`
+2. Initialize ring buffer queue
+3. Main loop: while room_count < max_rooms and queue not empty:
+   a. Pop room from queue
+   b. Call `get_neighbor_candidates()` to find valid neighbors
+   c. **Starting room** (cell 35): if max_rooms < 16, use `random(2) + 2` neighbors
+      (1 RNG step). Otherwise use all available neighbors.
+   d. **Other rooms**: **4 RNG steps** — one per cardinal direction, `& 1` to decide
+      if that direction gets a neighbor. Sum of 4 bits = neighbor count.
+   e. For each candidate: check door compatibility, place room, add to queue
+      - **1 RNG step** per placed room (1/3 chance to trigger resize check)
+      - Curse of Labyrinth: 10% chance to skip non-connecting doors
+   f. If room_count >= max_rooms: cleanup and return
+4. If queue exhausts: retry or crash with `"fail %d/%d in %d loops"`
+
+**Total RNG steps per room in BFS:**
+- Starting room: 1 step (if < 16 rooms) or 0 (if >= 16)
+- Each subsequent room: 4 steps (directions) + 1 step (resize) + 13 steps (neighbor candidates)
+- = **~18 RNG steps per room** (worst case)
 
 #### Validation
 
@@ -138,6 +157,113 @@ Found via string reference analysis (LevelGenerator debug strings):
 | `0x009B04D0` | ~1.5KB | `fail %d/%d in %d loops`, `%d rooms in %d loops` — generation loop with retry |
 | `0x009B0B00` | ~120B | `get_neighbor_candidates: out of bounds` — neighbor search |
 | `0x009B1220` | ~1.3KB | `try_resize_room`, `try_resize_endroom` — large room resize logic |
+
+### Helper Function Analysis
+
+#### `0x009B0330` — place_room (44 lines)
+
+**Signature:** `int __thiscall place_room(int level_state, int room_descriptor)`
+
+- Appends room to level's room list at offset `0x364`/`0x368` (vector)
+- Each room entry is **0x48 bytes** (72 bytes)
+- Sets room index: `*(int *)(room_list_end - 0x44) = room_index`
+- If room shape == 1 (1x1): iterates through shape offsets, writes grid index
+  - Grid: `*(int *)(level_state + 0x14 + grid_index * 4) = room_index`
+  - Shape offsets come from `FUN_009afdb0()` (shape descriptor table)
+  - Validates: `x + room_width <= 0xc` and `y + room_height <= 0xc`
+- If shape != 1: crashes with `"place_room: shape %d"`
+- If grid index invalid: crashes with `"[LevelGenerator] place_room: invalid room"`
+
+**Key finding:** Room entries are 0x48 bytes. Grid is stored at `level_state + 0x14`
+as a flat array of 4-byte room indices. Grid stride is 0xD (13).
+
+#### `0x009B04D0` — generation_loop (238 lines)
+
+**Signature:** `void __thiscall generation_loop(uint *rng, uint max_rooms, int level_state)`
+
+This is the **BFS expansion loop** — the core of floorplan generation.
+
+Algorithm:
+1. Call `place_room(level_state, starting_room)` to place first room
+2. Initialize a **queue** (ring buffer with `local_38` count, `local_3c` index)
+3. Main loop: while room_count < max_rooms and queue not empty:
+   a. Pop room index from queue
+   b. Call `get_neighbor_candidates(0x009B0B00)` to find valid neighbors
+   c. For starting room: if max_rooms < 16, use `random(2) + 2` neighbors
+      Otherwise: use `(end - start) / 0x48` (all available)
+   d. For other rooms: **4 RNG steps** to determine neighbor count:
+      - `local_24 = step() & 1` (direction 1)
+      - `local_28 = step() & 1` (direction 2)
+      - `uVar6 = step()` (direction 3, used indirectly)
+      - `uVar5 = step() & 1` (direction 4)
+      - `count = (dir1 & 1) + (dir2 & 1) + local_28 + local_24`
+      - Capped at available neighbors
+   e. For each candidate neighbor:
+      - Check `FUN_009b0180` (can connect?) and `FUN_009b0440` (door type?)
+      - If door type >= 2 and Curse of Labyrinth active: 10% chance to skip
+      - Otherwise: place room, add to queue
+      - **1 RNG step** per placed room (for resize check: `uVar6 % 3`)
+   f. Increment loop counter
+   g. If room_count >= max_rooms: cleanup and return
+4. If loop exhausts without reaching max_rooms: crash with
+   `"[LevelGenerator] fail %d/%d in %d loops\n"`
+
+**Key findings:**
+- **4 RNG steps per non-starting room** (neighbor direction decisions)
+- **1 RNG step per placed room** (resize probability check)
+- Starting room uses different logic: 1 RNG step if < 16 rooms
+- Queue is a **ring buffer** with dynamic resizing (`FUN_0044be50`)
+- Room entries are iterated with stride 0x48
+
+#### `0x009B0B00` — get_neighbor_candidates (280 lines)
+
+**Signature:** `undefined8 __thiscall get_neighbor_candidates(uint *level_state, undefined4 *output, uint room_index, char param_4)`
+
+This function finds all valid neighbor cells for a given room.
+
+Algorithm:
+1. Validate `room_index < (room_list_end - room_list_start) / 0x48`
+2. Get room descriptor at `room_list_start + room_index * 0x48`
+3. For each of **8 iterations** (local_14c = 0..7):
+   a. Call `FUN_009af620(room_shape, iteration_index)` to get cell coordinates
+   b. Validate coordinates: `0xc < x` or `0xc < y` → skip
+   c. Determine direction (`uVar6 = iteration_index & 3`):
+      - 0 = North: offset (0, -1), door bits 6/4
+      - 1 = East: offset (+1, 0), door bits 4/6
+      - 2 = South: offset (0, +1), door bits 6/4
+      - 3 = West: offset (-1, 0), door bits 4/6
+   d. Calculate neighbor cell coordinates
+   e. Set up **door mask table** based on direction:
+      - Direction 0/2: masks [0xc, 10, 0xb, 9]
+      - Direction 1/3: masks [0xc, 0xb, 10, 9]
+   f. Set up **probability table** (`local_4c[0..12]`):
+      - Values: 0x30, 0x18, 0x18, 0x18, 0x18, 0x48, 0x48, 0x24, 0x24, 0x24, 0x24, 0x18, 0x18
+      - These are **1/probability** values (e.g., 0x30 = 1/48 chance)
+   g. Check if cell is valid via `FUN_009b0180`
+   h. If valid and Curse of Labyrinth: add to candidate list immediately
+   i. For each of 13 door types (0x34 bytes = 13 * 4):
+      - **1 RNG step** to check probability
+      - If `random % probability == 0`: candidate is valid
+      - Check door bitfield: `param_1[(bit >> 5) + 4] & (1 << (bit & 0x1f))`
+      - If door available and `FUN_009b0180` passes: add to candidates
+
+**Key findings:**
+- **13 RNG steps per room** (one per door type candidate)
+- Door probability table: [0x30, 0x18, 0x18, 0x18, 0x18, 0x48, 0x48, 0x24, 0x24, 0x24, 0x24, 0x18, 0x18]
+- These translate to probabilities: 1/48, 1/24, 1/24, 1/24, 1/24, 1/72, 1/72, 1/36, 1/36, 1/36, 1/36, 1/24, 1/24
+- 8 iterations per room (covers all cells in multi-cell rooms)
+- Door bitfield stored at `level_state[4..]` (array of uint32 bitmasks)
+
+#### `0x009B1220` — try_resize_room (322 lines)
+
+**Signature:** `undefined4 try_resize_room(int level_state, uint room_index, int param_3)`
+
+This function handles **large room placement** (2x1, 2x2, L-shaped rooms).
+
+- Takes existing room and attempts to resize it to a larger shape
+- Contains `try_resize_room: invalid room` and `try_resize_endroom: invalid room` warnings
+- Uses shape descriptor tables for multi-cell rooms
+- Called from generation_loop when `uVar6 % 3 == 0` (1/3 chance after placing a room)
 
 ### Decompilation Analysis of 0x00739370 (Main LevelGenerator)
 
