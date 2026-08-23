@@ -8,7 +8,7 @@
 | Дата начала | 06.07.2026 |
 | Исследователь | *не указан* |
 | Версия игры | v1.9.7.17 |
-| Дата обновления | 06.07.2026 |
+| Дата обновления | 23.08.2026 |
 
 ---
 
@@ -96,6 +96,20 @@
 | 0078 | 06.07.2026 | `FUN_00952410` / `FUN_00959720` | 🟢 Confirmed | Обе функции записывают DAT_00c71678. Выполняется создание объекта Game, DAT_00c71678 получает адрес нового объекта. StartSeed внутри этих функций не создаётся. Генерация StartSeed происходит позже. | Ghidra decompiler, call graph |
 | 0079 | 06.07.2026 | `FUN_009e9320` | 🔴 Rejected | Первоначальная гипотеза: возможная генерация StartSeed. Опровергнуто. Функция — копирование сложного объекта (copy constructor / operator=): копирование полей, копирование STL-контейнеров, отсутствие логики генерации RNG или StartSeed. К генерации сидов отношения не имеет. | Ghidra decompiler |
 | 0080 | 06.07.2026 | x32dbg | 🟢 Confirmed | Breakpoint на FUN_009eb6b0 не срабатывает во время создания обычного нового забега. Вывод: обычный New Run не проходит через путь декодирования строкового сида. Дополнительно подтверждает существование отдельной цепочки генерации StartSeed. | x32dbg session |
+| 0081 | 22.07.2026 | `FUN_006EEF60` | 🟢 Confirmed | Mersenne Twister 19937 (MT19937) — генератор псевдослучайных чисел. Tempering masks: 0xFF3A58AD / 0xFFFFDF8C. Используется как резервный/альтернативный генератор. Не создаёт StartSeed. | Ghidra decompiler, instruction analysis |
+| 0082 | 22.07.2026 | `FUN_006EF520` / `FUN_006E9950` | 🟢 Confirmed | Инициализация MT19937 из текущего StartSeed (Game+0x1BA98). Не создают новый сид, используют уже существующий. | Ghidra disassembly |
+| 0083 | 22.07.2026 | `FUN_006F5210` | 🟢 Confirmed | Entity Initialization — инициализация полей структуры сущности. Принимает this, type, pointer to 16+ bytes. Копирует данные через SSE, загружает float константы. Вызывается при создании сущностей типа 2 или 3. | Ghidra disassembly |
+| 0084 | 22.07.2026 | `FUN_006F7FE0` | 🟢 Confirmed | Проверка типа сущности + Entity init. Проверяет поле this+0x269C8 (тип сущности): если 2 или 3 — обнуляет поля (0x265C0, 0x268A0, 0x268A4, 0x267BC), вызывает FUN_006F5210 (Entity init). Константа 0x00BABF20 (16 байт: 0.0f, 0.0f, 0.0f, 1.0f) используется в ~20 функциях как SSE-константа. | Ghidra disassembly |
+| 0085 | 22.07.2026 | Game+0x1BA98 | 🟢 Confirmed | Найдены все 6 записей в поле StartSeed (5 функций): FUN_006f1020 (0xaa17414f), FUN_006f5320 (XORSHIFT), FUN_006f6dd0 (XORSHIFT32), FUN_006f72f0 (двойной XORSHIFT), FUN_006f8140 (сериализация). Центральный маршрутизатор: FUN_00959720. 4 уникальных источника значения. | Ghidra MCP search_instructions + decompile |
+| 0086 | 22.07.2026 | StartSeed Source | 🟡 Partially Found | Основная цепочка инициализации найдена: New Run → FUN_006ef890() (XORSHIFT) → StartSeed. Continue → FUN_006f6dd0 (XORSHIFT32 из +0x1bb8c) или FUN_006f8140 (сериализация). Переход от магической константы 0xaa17414f к реальному генератору требует уточнения. | Combined analysis |
+| 0087 | 23.08.2026 | `FUN_009e9290` | 🟢 Confirmed | Инициализация RNG структуры по умолчанию. Устанавливает seed=0xAA17414F, shifts=(5,9,7), initialized=0. Вызывается из FUN_006f1020 для Game+0x1BB84. Создаёт структуру, но НЕ готовит её к использованию (initialized=0). | Ghidra decompiler, disassembly |
+| 0088 | 23.08.2026 | RNG Structure | 🟢 Confirmed | Полная структура RNG (0x5C байт): offset0=type, offset4=initialized, offset8=seed, offset0xC=shift_a, offset0x10=shift_b, offset0x14=shift_c, offset0x18=buffer[14], offset0x50=last_value, offset0x54=tree(std::set). FUN_009e9430 копирует всю структуру (0x5C байт). | Ghidra decompiler |
+| 0089 | 23.08.2026 | `FUN_009eb880` | 🟢 Confirmed | Уточнение параметров сдвига: shift_a=3, shift_b=0x17=23 (НЕ 17 — путаница hex/dec), shift_c=0x19=25. Прогрев: 14 итераций XORSHIFT в buffer[14], +1 дополнительный шаг в last_value. При seed=0 — MT19937 fallback (max(1, result)). | Ghidra decompiler |
+| 0090 | 23.08.2026 | Game+0x1BB84 | 🟢 Confirmed | Глобальная RNG структура, генерирующая StartSeed. Адрес подтверждён дизассемблером: ECX=Game+0x1BB84 в вызовах FUN_006ef890 внутри FUN_006f5320 и FUN_006f72f0. 72 обращения в коде. Инициализируется FUN_009e9290, затем перезаписывается копированием из менеджера. | Ghidra search_instructions, disassembly |
+| 0091 | 23.08.2026 | Game_manager+0x4B13C | 🟢 Confirmed | Менеджер RNG — источник для копирования в Game+0x1BB84. Инициализируется через FUN_009eb880 в FUN_00958cb0. При первом запуске seed=0 → MT19937. При последующих — seed из профиля. | Ghidra disassembly FUN_00958cb0 |
+| 0092 | 23.08.2026 | `FUN_00959720` | 🟢 Confirmed | Центральный маршрутизатор: инициализирует MT19937 через FUN_006eef20(seed_from_profile) при условиях: 0x4B274!=0, 0x4B140!=0, 0x4B3E4==0. Копирует RNG из Game_manager+0x4B13C (путь A) или Game_manager+0x1F6C8 (путь B) в Game+0x1BB84 перед вызовом FUN_006ef890. | Ghidra disassembly, search_instructions |
+| 0093 | 23.08.2026 | `FUN_006eef20` | 🟢 Confirmed | Инициализация MT19937: state[0]=seed, state[i]=0x6C078965*(state[i-1]^(state[i-1]>>30))+i. Вызывается из FUN_00959720 с seed из Game_manager+0x4B140 и из FUN_006eef60 (regenerate при index=624). | Ghidra decompiler |
+| 0094 | 23.08.2026 | StartSeed Source | 🟢 Confirmed | ПОЛНАЯ ЦЕПОЧКА НАЙДЕНА. MT19937 (первый запуск) или seed из профиля → FUN_009eb880(менеджер RNG, shifts 3/23/25) → 14 прогревов → копирование в Game+0x1BB84 → FUN_006ef890 (XORSHIFT) → StartSeed. Магическая константа 0xAA17414F — значение по умолчанию, перезаписывается при копировании. | Combined analysis |
 
 ---
 
@@ -165,3 +179,6 @@
 | 06.07.2026 | - | Added DAT_00c71678 global Game pointer hypothesis, FUN_00952410/FUN_00959720 Game object creation (0077-0078) |
 | 06.07.2026 | - | Rejected FUN_009e9320 as StartSeed generator: complex object copy (0079) |
 | 06.07.2026 | - | x32dbg: BP on FUN_009eb6b0 doesn't trigger on New Run, confirms separate StartSeed chain (0080) |
+| 22.07.2026 | - | Added MT19937 analysis: FUN_006EEF60 (MT implementation), FUN_006EF520/FUN_006E9950 (MT from Game+0x1BA98), FUN_006F5210 (Entity init), FUN_006F7FE0 (entity type check + Entity init) |
+| 22.07.2026 | - | Added StartSeed write analysis: 6 write sites in 5 functions (0085-0086), call hierarchy via FUN_00959720, 4 unique sources (constant 0xaa17414f, XORSHIFT step, XORSHIFT32, serialization) |
+| 23.08.2026 | - | Added StartSeed chain fully resolved: FUN_009e9290 (default init), RNG structure layout, shift params corrected (3/23/25 not 3/17/25), Game+0x1BB84 confirmed as global RNG, Game_manager+0x4B13C as manager RNG, FUN_006eef20 MT19937 init, full pipeline (0087-0094) |

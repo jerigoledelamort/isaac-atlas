@@ -8,6 +8,7 @@
 | Этап | Stage 1 — Reverse Engineering |
 | Статус | 🟡 В процессе |
 | Версия игры | v1.9.7.17 |
+| Дата обновления | 23.08.2026 |
 
 ---
 
@@ -507,18 +508,30 @@ DAT_00c71678 является **глобальным указателем на �
 
 ## Следующий этап
 
-### ExtractLuaAPI Version 2
+### StartSeed Source — ПОЛНОСТЬЮ НАЙДЕН (23.08.2026)
 
-**Цель:** Использовать модель программы Ghidra (Reference API и Function References) вместо простого линейного обхода инструкций.
+**Статус:** 🟢 Confirmed
 
-**Необходимо автоматически получать:**
+Полная цепочка генерации StartSeed для New Run восстановлена:
 
-- [ ] Классы
-- [ ] Методы
-- [ ] Адреса C++ функций
-- [ ] Порядок регистрации
+1. **FUN_009e9290** инициализирует Game+0x1BB84 с seed=0xAA17414F, shifts=(5,9,7), initialized=0
+2. **FUN_009eb880** инициализирует менеджер RNG (Game_manager+0x4B13C) с shifts=(3,23,25), 14 прогревов
+3. **FUN_006eef20** инициализирует MT19937 с seed из профиля (при первом запуске — MT19937 fallback)
+4. **FUN_009e9430** копирует менеджер RNG → Game+0x1BB84 (перезаписывая значения по умолчанию)
+5. **FUN_006ef890** делает XORSHIFT step на Game+0x1BB84 → результат = StartSeed
 
-**После завершения автоматизации:** Продолжить исследование RNG.
+**Ключевые исправления:**
+- shift_b = 23 (0x17), а не 17 — путаница hex/dec
+- Магическая константа 0xAA17414F — значение по умолчанию, перезаписывается при копировании
+- Game+0x1BB84 — глобальная RNG (72 обращения в коде)
+- Game_manager+0x4B13C — менеджер RNG (источник для копирования)
+
+### Следующие задачи
+
+- [ ] Воспроизведение RNG в изоляции (engine/rng/)
+- [ ] Верификация совпадения с игрой
+- [ ] Исследование генерации мира (этажи, комнаты, предметы)
+- [ ] ExtractLuaAPI v2 (автоматизация через Reference API)
 
 ---
 
@@ -529,4 +542,5 @@ DAT_00c71678 является **глобальным указателем на �
 | 06.07.2026 | Добавлен раздел "Бинарный паспорт" с подтверждёнными PE-данными. Обновлена версия игры до v1.9.7.17 |
 | 06.07.2026 | Добавлены результаты сессии: FUN_009EB7F0 (Lua SetStartSeed), FUN_009EB880 (shift params 3/17/25, FUN_006EEF60 fallback), FUN_0040CF50 (string copy SSO), FUN_00917A50 (profile restore), StartSeed Source classification (6 callers) |
 | 06.07.2026 | Добавлены результаты сессии: FUN_009EB5B0 (uint32→String), FUN_009EB880 zero crash behavior, DAT_00C71678 Game pointer, FUN_00952410/FUN_00959720 Game creation, FUN_009E9320 rejected, x32dbg BP results, current chain understanding |
+| 23.08.2026 | **StartSeed chain FULLY RESOLVED.** FUN_009e9290 (default init), FUN_009e9430 (RNG copy), FUN_006eef20 (MT19937 init), Game+0x1BB84 confirmed as global RNG, Game_manager+0x4B13C as manager RNG, shift params corrected (3/23/25), full RNG structure (0x5C bytes) |
 | 2026 | Initial report |
