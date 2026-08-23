@@ -110,6 +110,8 @@
 | 0092 | 23.08.2026 | `FUN_00959720` | 🟢 Confirmed | Центральный маршрутизатор: инициализирует MT19937 через FUN_006eef20(seed_from_profile) при условиях: 0x4B274!=0, 0x4B140!=0, 0x4B3E4==0. Копирует RNG из Game_manager+0x4B13C (путь A) или Game_manager+0x1F6C8 (путь B) в Game+0x1BB84 перед вызовом FUN_006ef890. | Ghidra disassembly, search_instructions |
 | 0093 | 23.08.2026 | `FUN_006eef20` | 🟢 Confirmed | Инициализация MT19937: state[0]=seed, state[i]=0x6C078965*(state[i-1]^(state[i-1]>>30))+i. Вызывается из FUN_00959720 с seed из Game_manager+0x4B140 и из FUN_006eef60 (regenerate при index=624). | Ghidra decompiler |
 | 0094 | 23.08.2026 | StartSeed Source | 🟢 Confirmed | ПОЛНАЯ ЦЕПОЧКА НАЙДЕНА. MT19937 (первый запуск) или seed из профиля → FUN_009eb880(менеджер RNG, shifts 3/23/25) → 14 прогревов → копирование в Game+0x1BB84 → FUN_006ef890 (XORSHIFT) → StartSeed. Магическая константа 0xAA17414F — значение по умолчанию, перезаписывается при копировании. | Combined analysis |
+| 0095 | 23.08.2026 | Verification | 🟢 Confirmed | Модуль RNG (engine/rng/) верифицирован против независимой reference-реализации, переведённой напрямую из дизассемблера. 45 верификационных тестов (tests/test_rng_verification.py). XORSHIFT: shifts 3/23/25, init/warmup/step — все 100 шагов совпадают для 5 сидов. MT19937: state init и 50 generate совпадают для 3 сидов. MT-fallback при seed=0: значение 0x00408091 (4227217). | Cross-validation |
+| 0096 | 23.08.2026 | Verification Status | 🟢 Confirmed | Статическая верификация завершена: engine/rng/ точно воспроизводит машинный код (FUN_009eb880, FUN_006ef890, FUN_006eef60, FUN_006eef20). Динамическая верификация (сравнение с реальным процессом через отладчик) остаётся для последующего этапа, требует запуска игры. | Combined analysis |
 
 ---
 
@@ -182,3 +184,4 @@
 | 22.07.2026 | - | Added MT19937 analysis: FUN_006EEF60 (MT implementation), FUN_006EF520/FUN_006E9950 (MT from Game+0x1BA98), FUN_006F5210 (Entity init), FUN_006F7FE0 (entity type check + Entity init) |
 | 22.07.2026 | - | Added StartSeed write analysis: 6 write sites in 5 functions (0085-0086), call hierarchy via FUN_00959720, 4 unique sources (constant 0xaa17414f, XORSHIFT step, XORSHIFT32, serialization) |
 | 23.08.2026 | - | Added StartSeed chain fully resolved: FUN_009e9290 (default init), RNG structure layout, shift params corrected (3/23/25 not 3/17/25), Game+0x1BB84 confirmed as global RNG, Game_manager+0x4B13C as manager RNG, FUN_006eef20 MT19937 init, full pipeline (0087-0094) |
+| 23.08.2026 | - | Added RNG verification: engine/rng/ cross-validated against independent reference from disassembly, 45 verification tests, 155 total tests pass (0095-0096) |
