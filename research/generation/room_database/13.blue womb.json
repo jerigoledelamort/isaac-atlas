@@ -1,0 +1,6141 @@
+{
+  "file": "13.blue womb.stb",
+  "room_count": 30,
+  "by_type": {
+    "DEFAULT": 26,
+    "SHOP": 2,
+    "TREASURE": 1,
+    "BOSS": 1
+  },
+  "by_shape": {
+    "1x2": 1,
+    "1x1": 22,
+    "IIV": 1,
+    "IV": 2,
+    "IH": 2,
+    "IIH": 1,
+    "2x2": 1
+  },
+  "by_difficulty": {
+    "0": 2,
+    "5": 17,
+    "10": 7,
+    "1": 4
+  },
+  "rooms": [
+    {
+      "file": "13.blue womb.stb",
+      "index": 0,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 0,
+      "subtype": 0,
+      "difficulty": 0,
+      "name": "Starting Room",
+      "weight": 1.0,
+      "width": 13,
+      "height": 14,
+      "shape": 4,
+      "shape_name": "1x2",
+      "door_count": 6,
+      "spawn_count": 4,
+      "entity_count": 4,
+      "doors": [
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 10,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": 14,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 10,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 3,
+          "y": 5,
+          "entities": [
+            {
+              "type": 5,
+              "variant": 60,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "entities": [
+            {
+              "type": 5,
+              "variant": 60,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "entities": [
+            {
+              "type": 5,
+              "variant": 60,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "entities": [
+            {
+              "type": 5,
+              "variant": 60,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 1,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 1,
+      "subtype": 1,
+      "difficulty": 0,
+      "name": "Entrance Room",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 1,
+      "entity_count": 1,
+      "doors": [
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 6,
+          "y": 3,
+          "entities": [
+            {
+              "type": 9000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 2,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 2,
+      "subtype": 0,
+      "difficulty": 5,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 27,
+      "entity_count": 27,
+      "doors": [
+        {
+          "x": 6,
+          "y": 7,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 0,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 0,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 0,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 1,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 1,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 9,
+          "y": 3,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 3,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 3,
+      "subtype": 0,
+      "difficulty": 5,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 21,
+      "entity_count": 21,
+      "doors": [
+        {
+          "x": 6,
+          "y": 7,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 0,
+          "y": 0,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "entities": [
+            {
+              "type": 257,
+              "variant": 1,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 4,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 4,
+      "subtype": 0,
+      "difficulty": 5,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 29,
+      "entity_count": 29,
+      "doors": [
+        {
+          "x": 6,
+          "y": 7,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 0,
+          "y": 0,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 0,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 0,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 1,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 1,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 2,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 4,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 5,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 5,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 5,
+      "subtype": 0,
+      "difficulty": 5,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 17,
+      "entity_count": 17,
+      "doors": [
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 0,
+          "y": 0,
+          "entities": [
+            {
+              "type": 257,
+              "variant": 1,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 0,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 1,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 1,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 2,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "entities": [
+            {
+              "type": 257,
+              "variant": 1,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 6,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 6,
+      "subtype": 0,
+      "difficulty": 5,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 7,
+      "entity_count": 7,
+      "doors": [
+        {
+          "x": 6,
+          "y": 7,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 12,
+          "y": 0,
+          "entities": [
+            {
+              "type": 257,
+              "variant": 1,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "entities": [
+            {
+              "type": 257,
+              "variant": 1,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 9,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "entities": [
+            {
+              "type": 257,
+              "variant": 1,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 7,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 7,
+      "subtype": 0,
+      "difficulty": 5,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 11,
+      "entity_count": 11,
+      "doors": [
+        {
+          "x": 6,
+          "y": 7,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": false
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 0,
+          "y": 0,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 8,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 8,
+      "subtype": 0,
+      "difficulty": 10,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 15,
+      "entity_count": 15,
+      "doors": [
+        {
+          "x": 6,
+          "y": 7,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 11,
+          "y": 0,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 0,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 1,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 2,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 9,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 9,
+      "subtype": 0,
+      "difficulty": 5,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 11,
+      "entity_count": 11,
+      "doors": [
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 11,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 1,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 10,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 10,
+      "subtype": 0,
+      "difficulty": 5,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 12,
+      "entity_count": 12,
+      "doors": [
+        {
+          "x": 6,
+          "y": 7,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": false
+        }
+      ],
+      "spawns": [
+        {
+          "x": 4,
+          "y": 0,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 0,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 1,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 11,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 11,
+      "subtype": 0,
+      "difficulty": 10,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 14,
+      "shape": 5,
+      "shape_name": "IIV",
+      "door_count": 2,
+      "spawn_count": 12,
+      "entity_count": 12,
+      "doors": [
+        {
+          "x": 6,
+          "y": -1,
+          "exists": false
+        },
+        {
+          "x": 6,
+          "y": 14,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 4,
+          "y": 0,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 0,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 12,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 12,
+      "subtype": 0,
+      "difficulty": 5,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 20,
+      "entity_count": 20,
+      "doors": [
+        {
+          "x": 6,
+          "y": 7,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 0,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 1,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 13,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 13,
+      "subtype": 0,
+      "difficulty": 5,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 9,
+      "entity_count": 9,
+      "doors": [
+        {
+          "x": 6,
+          "y": 7,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 6,
+          "y": 2,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "entities": [
+            {
+              "type": 257,
+              "variant": 1,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1002,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 3,
+          "entities": [
+            {
+              "type": 257,
+              "variant": 1,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 14,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 14,
+      "subtype": 0,
+      "difficulty": 5,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 25,
+      "entity_count": 25,
+      "doors": [
+        {
+          "x": 6,
+          "y": 7,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 0,
+          "y": 0,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 0,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 0,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 1,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 3,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 5,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 15,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 15,
+      "subtype": 0,
+      "difficulty": 5,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 37,
+      "entity_count": 37,
+      "doors": [
+        {
+          "x": 6,
+          "y": 7,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 0,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 2,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "entities": [
+            {
+              "type": 257,
+              "variant": 1,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 3,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 4,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 16,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 16,
+      "subtype": 0,
+      "difficulty": 5,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 13,
+      "entity_count": 13,
+      "doors": [
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 4,
+          "y": 2,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 2,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "entities": [
+            {
+              "type": 257,
+              "variant": 1,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 17,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 17,
+      "subtype": 0,
+      "difficulty": 10,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 3,
+      "shape_name": "IV",
+      "door_count": 2,
+      "spawn_count": 8,
+      "entity_count": 8,
+      "doors": [
+        {
+          "x": 6,
+          "y": 7,
+          "exists": false
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 5,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 18,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 18,
+      "subtype": 0,
+      "difficulty": 10,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 3,
+      "shape_name": "IV",
+      "door_count": 2,
+      "spawn_count": 5,
+      "entity_count": 5,
+      "doors": [
+        {
+          "x": 6,
+          "y": 7,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": false
+        }
+      ],
+      "spawns": [
+        {
+          "x": 4,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1002,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "entities": [
+            {
+              "type": 257,
+              "variant": 1,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1002,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "entities": [
+            {
+              "type": 257,
+              "variant": 1,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1002,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 19,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 19,
+      "subtype": 0,
+      "difficulty": 10,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 21,
+      "entity_count": 21,
+      "doors": [
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": false
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "exists": false
+        }
+      ],
+      "spawns": [
+        {
+          "x": 0,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1002,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 2,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 9,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 4,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 10,
+          "y": 5,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "entities": [
+            {
+              "type": 257,
+              "variant": 1,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 20,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 20,
+      "subtype": 0,
+      "difficulty": 5,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 11,
+      "entity_count": 11,
+      "doors": [
+        {
+          "x": 6,
+          "y": 7,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 0,
+          "y": 0,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "entities": [
+            {
+              "type": 257,
+              "variant": 1,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 21,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 21,
+      "subtype": 0,
+      "difficulty": 10,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 11,
+      "entity_count": 11,
+      "doors": [
+        {
+          "x": 6,
+          "y": 7,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 0,
+          "y": 0,
+          "entities": [
+            {
+              "type": 257,
+              "variant": 1,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "entities": [
+            {
+              "type": 296,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 5,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "entities": [
+            {
+              "type": 257,
+              "variant": 1,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 22,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 22,
+      "subtype": 0,
+      "difficulty": 5,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 2,
+      "shape_name": "IH",
+      "door_count": 2,
+      "spawn_count": 4,
+      "entity_count": 4,
+      "doors": [
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 6,
+          "y": 2,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 23,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 23,
+      "subtype": 0,
+      "difficulty": 5,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 2,
+      "shape_name": "IH",
+      "door_count": 2,
+      "spawn_count": 3,
+      "entity_count": 3,
+      "doors": [
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 3,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "entities": [
+            {
+              "type": 257,
+              "variant": 1,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 9,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 24,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 24,
+      "subtype": 0,
+      "difficulty": 5,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 26,
+      "height": 7,
+      "shape": 7,
+      "shape_name": "IIH",
+      "door_count": 2,
+      "spawn_count": 8,
+      "entity_count": 8,
+      "doors": [
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 26,
+          "y": 3,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 13,
+          "y": 2,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 3,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 14,
+          "y": 3,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 19,
+          "y": 3,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 20,
+          "y": 3,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 4,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 25,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 25,
+      "subtype": 0,
+      "difficulty": 10,
+      "name": "New Room (Red Key)",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 13,
+      "entity_count": 13,
+      "doors": [
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 6,
+          "y": 1,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 2,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "entities": [
+            {
+              "type": 257,
+              "variant": 1,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "entities": [
+            {
+              "type": 298,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "entities": [
+            {
+              "type": 257,
+              "variant": 1,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 3,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "entities": [
+            {
+              "type": 297,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "entities": [
+            {
+              "type": 3000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 26,
+      "type": 2,
+      "type_name": "SHOP",
+      "variant": 0,
+      "subtype": 0,
+      "difficulty": 1,
+      "name": "Shop",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 13,
+      "entity_count": 13,
+      "doors": [
+        {
+          "x": 6,
+          "y": 7,
+          "exists": false
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": false
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": false
+        }
+      ],
+      "spawns": [
+        {
+          "x": 0,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "entities": [
+            {
+              "type": 6,
+              "variant": 8,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1400,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "entities": [
+            {
+              "type": 17,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1400,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "entities": [
+            {
+              "type": 5,
+              "variant": 150,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "entities": [
+            {
+              "type": 5,
+              "variant": 150,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "entities": [
+            {
+              "type": 5,
+              "variant": 150,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "entities": [
+            {
+              "type": 5,
+              "variant": 150,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "entities": [
+            {
+              "type": 5,
+              "variant": 150,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 27,
+      "type": 2,
+      "type_name": "SHOP",
+      "variant": 1,
+      "subtype": 0,
+      "difficulty": 1,
+      "name": "Shop 2",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 10,
+      "entity_count": 10,
+      "doors": [
+        {
+          "x": 6,
+          "y": 7,
+          "exists": false
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": false
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": false
+        }
+      ],
+      "spawns": [
+        {
+          "x": 3,
+          "y": 0,
+          "entities": [
+            {
+              "type": 6,
+              "variant": 8,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1400,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "entities": [
+            {
+              "type": 17,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 1,
+          "entities": [
+            {
+              "type": 1400,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "entities": [
+            {
+              "type": 5,
+              "variant": 150,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 2,
+          "entities": [
+            {
+              "type": 5,
+              "variant": 150,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "entities": [
+            {
+              "type": 5,
+              "variant": 150,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "entities": [
+            {
+              "type": 5,
+              "variant": 150,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "entities": [
+            {
+              "type": 5,
+              "variant": 150,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "entities": [
+            {
+              "type": 5,
+              "variant": 150,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 28,
+      "type": 4,
+      "type_name": "TREASURE",
+      "variant": 0,
+      "subtype": 1,
+      "difficulty": 1,
+      "name": "Treasure Room",
+      "weight": 1.0,
+      "width": 13,
+      "height": 7,
+      "shape": 1,
+      "shape_name": "1x1",
+      "door_count": 4,
+      "spawn_count": 28,
+      "entity_count": 28,
+      "doors": [
+        {
+          "x": 6,
+          "y": 7,
+          "exists": false
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": false
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 0,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 9,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 0,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "entities": [
+            {
+              "type": 5,
+              "variant": 100,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "entities": [
+            {
+              "type": 5,
+              "variant": 100,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "entities": [
+            {
+              "type": 1000,
+              "variant": 0,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13.blue womb.stb",
+      "index": 29,
+      "type": 5,
+      "type_name": "BOSS",
+      "variant": 0,
+      "subtype": 63,
+      "difficulty": 1,
+      "name": "Boss Room",
+      "weight": 1.0,
+      "width": 26,
+      "height": 14,
+      "shape": 8,
+      "shape_name": "2x2",
+      "door_count": 8,
+      "spawn_count": 1,
+      "entity_count": 1,
+      "doors": [
+        {
+          "x": 6,
+          "y": -1,
+          "exists": false
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": false
+        },
+        {
+          "x": 6,
+          "y": 14,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 10,
+          "exists": false
+        },
+        {
+          "x": 19,
+          "y": -1,
+          "exists": true
+        },
+        {
+          "x": 26,
+          "y": 3,
+          "exists": false
+        },
+        {
+          "x": 19,
+          "y": 14,
+          "exists": false
+        },
+        {
+          "x": 26,
+          "y": 10,
+          "exists": false
+        }
+      ],
+      "spawns": [
+        {
+          "x": 12,
+          "y": 6,
+          "entities": [
+            {
+              "type": 102,
+              "variant": 2,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

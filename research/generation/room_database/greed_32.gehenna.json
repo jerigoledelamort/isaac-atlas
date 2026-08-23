@@ -1,0 +1,503 @@
+{
+  "file": "greed/32.gehenna.stb",
+  "room_count": 8,
+  "by_type": {
+    "DEFAULT": 7,
+    "BOSS": 1
+  },
+  "by_shape": {
+    "1x2": 8
+  },
+  "by_difficulty": {
+    "1": 7,
+    "5": 1
+  },
+  "rooms": [
+    {
+      "file": "greed/32.gehenna.stb",
+      "index": 0,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 0,
+      "subtype": 0,
+      "difficulty": 1,
+      "name": "Gehenna",
+      "weight": 1.0,
+      "width": 13,
+      "height": 14,
+      "shape": 4,
+      "shape_name": "1x2",
+      "door_count": 6,
+      "spawn_count": 1,
+      "entity_count": 1,
+      "doors": [
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 10,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 10,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": 14,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 6,
+          "y": 6,
+          "entities": [
+            {
+              "type": 4500,
+              "variant": 2,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "greed/32.gehenna.stb",
+      "index": 1,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 1,
+      "subtype": 0,
+      "difficulty": 1,
+      "name": "Gehenna",
+      "weight": 1.0,
+      "width": 13,
+      "height": 14,
+      "shape": 4,
+      "shape_name": "1x2",
+      "door_count": 6,
+      "spawn_count": 1,
+      "entity_count": 1,
+      "doors": [
+        {
+          "x": 6,
+          "y": 14,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 10,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 10,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 6,
+          "y": 6,
+          "entities": [
+            {
+              "type": 4500,
+              "variant": 2,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "greed/32.gehenna.stb",
+      "index": 2,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 2,
+      "subtype": 0,
+      "difficulty": 1,
+      "name": "Gehenna",
+      "weight": 1.0,
+      "width": 13,
+      "height": 14,
+      "shape": 4,
+      "shape_name": "1x2",
+      "door_count": 6,
+      "spawn_count": 1,
+      "entity_count": 1,
+      "doors": [
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 10,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 10,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": 14,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 6,
+          "y": 6,
+          "entities": [
+            {
+              "type": 4500,
+              "variant": 2,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "greed/32.gehenna.stb",
+      "index": 3,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 3,
+      "subtype": 0,
+      "difficulty": 1,
+      "name": "Gehenna",
+      "weight": 1.0,
+      "width": 13,
+      "height": 14,
+      "shape": 4,
+      "shape_name": "1x2",
+      "door_count": 6,
+      "spawn_count": 1,
+      "entity_count": 1,
+      "doors": [
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 10,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 10,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": 14,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 6,
+          "y": 6,
+          "entities": [
+            {
+              "type": 4500,
+              "variant": 2,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "greed/32.gehenna.stb",
+      "index": 4,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 4,
+      "subtype": 0,
+      "difficulty": 1,
+      "name": "Gehenna",
+      "weight": 1.0,
+      "width": 13,
+      "height": 14,
+      "shape": 4,
+      "shape_name": "1x2",
+      "door_count": 6,
+      "spawn_count": 1,
+      "entity_count": 1,
+      "doors": [
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 10,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 10,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": 14,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 6,
+          "y": 6,
+          "entities": [
+            {
+              "type": 4500,
+              "variant": 2,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "greed/32.gehenna.stb",
+      "index": 5,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 5,
+      "subtype": 0,
+      "difficulty": 1,
+      "name": "Gehenna",
+      "weight": 1.0,
+      "width": 13,
+      "height": 14,
+      "shape": 4,
+      "shape_name": "1x2",
+      "door_count": 6,
+      "spawn_count": 1,
+      "entity_count": 1,
+      "doors": [
+        {
+          "x": 6,
+          "y": 14,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 10,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 10,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        }
+      ],
+      "spawns": [
+        {
+          "x": 6,
+          "y": 6,
+          "entities": [
+            {
+              "type": 4500,
+              "variant": 2,
+              "subtype": 0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "greed/32.gehenna.stb",
+      "index": 6,
+      "type": 1,
+      "type_name": "DEFAULT",
+      "variant": 6,
+      "subtype": 0,
+      "difficulty": 1,
+      "name": "Wave",
+      "weight": 1.0,
+      "width": 13,
+      "height": 14,
+      "shape": 4,
+      "shape_name": "1x2",
+      "door_count": 6,
+      "spawn_count": 0,
+      "entity_count": 0,
+      "doors": [
+        {
+          "x": 6,
+          "y": 14,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 10,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 10,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        }
+      ],
+      "spawns": []
+    },
+    {
+      "file": "greed/32.gehenna.stb",
+      "index": 7,
+      "type": 5,
+      "type_name": "BOSS",
+      "variant": 7,
+      "subtype": 0,
+      "difficulty": 5,
+      "name": "New Room",
+      "weight": 1.0,
+      "width": 13,
+      "height": 14,
+      "shape": 4,
+      "shape_name": "1x2",
+      "door_count": 6,
+      "spawn_count": 0,
+      "entity_count": 0,
+      "doors": [
+        {
+          "x": 6,
+          "y": 14,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 10,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 10,
+          "exists": true
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "exists": true
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "exists": true
+        }
+      ],
+      "spawns": []
+    }
+  ]
+}

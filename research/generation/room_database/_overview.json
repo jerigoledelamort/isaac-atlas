@@ -1,0 +1,1342 @@
+{
+  "total_files": 53,
+  "total_rooms": 28464,
+  "files": [
+    {
+      "file": "00.special rooms.stb",
+      "room_count": 1300,
+      "by_type": {
+        "DEFAULT": 10,
+        "SHOP": 18,
+        "ERROR": 33,
+        "TREASURE": 56,
+        "BOSS": 564,
+        "MINIBOSS": 87,
+        "SECRET": 39,
+        "SUPERSECRET": 33,
+        "ULTRASECRET": 9,
+        "ARCADE": 52,
+        "CURSE": 41,
+        "CHALLENGE": 44,
+        "LIBRARY": 18,
+        "SACRIFICE": 13,
+        "DEVIL": 38,
+        "ANGEL": 29,
+        "DUNGEON": 16,
+        "BOSSRUSH": 7,
+        "ISAACS": 31,
+        "BARREN": 29,
+        "CHEST": 49,
+        "DICE": 21,
+        "BLACK_MARKET": 12,
+        "BLUE": 25,
+        "SECRET_EXIT": 19,
+        "PLANETARIUM": 7
+      },
+      "by_shape": {
+        "1x1": 1073,
+        "IV": 46,
+        "IH": 20,
+        "2x2": 8,
+        "2x1": 61,
+        "1x2": 88,
+        "IIV": 2,
+        "IIH": 2
+      },
+      "by_difficulty": {
+        "1": 1184,
+        "10": 11,
+        "0": 98,
+        "15": 4,
+        "5": 3
+      }
+    },
+    {
+      "file": "01.basement.stb",
+      "room_count": 1181,
+      "by_type": {
+        "DEFAULT": 1162,
+        "CHALLENGE": 19
+      },
+      "by_shape": {
+        "1x1": 746,
+        "1x2": 94,
+        "2x1": 81,
+        "2x2": 48,
+        "IH": 43,
+        "IV": 50,
+        "IIV": 20,
+        "IIH": 20,
+        "LTL": 20,
+        "LTR": 20,
+        "LBL": 20,
+        "LBR": 19
+      },
+      "by_difficulty": {
+        "1": 276,
+        "5": 425,
+        "2": 3,
+        "10": 355,
+        "15": 14,
+        "0": 66,
+        "20": 42
+      }
+    },
+    {
+      "file": "02.cellar.stb",
+      "room_count": 1148,
+      "by_type": {
+        "DEFAULT": 1128,
+        "CHALLENGE": 20
+      },
+      "by_shape": {
+        "1x1": 719,
+        "1x2": 92,
+        "2x1": 77,
+        "2x2": 51,
+        "IH": 41,
+        "IV": 47,
+        "IIV": 19,
+        "IIH": 19,
+        "LTL": 20,
+        "LTR": 22,
+        "LBL": 20,
+        "LBR": 21
+      },
+      "by_difficulty": {
+        "1": 299,
+        "5": 324,
+        "0": 98,
+        "2": 1,
+        "10": 373,
+        "15": 12,
+        "20": 41
+      }
+    },
+    {
+      "file": "03.burning basement.stb",
+      "room_count": 1311,
+      "by_type": {
+        "DEFAULT": 1297,
+        "CHALLENGE": 14
+      },
+      "by_shape": {
+        "1x1": 841,
+        "1x2": 108,
+        "2x1": 90,
+        "2x2": 51,
+        "IH": 43,
+        "IV": 56,
+        "IIV": 22,
+        "IIH": 21,
+        "LTL": 21,
+        "LTR": 19,
+        "LBL": 19,
+        "LBR": 20
+      },
+      "by_difficulty": {
+        "1": 316,
+        "5": 492,
+        "2": 5,
+        "10": 433,
+        "0": 12,
+        "15": 10,
+        "20": 43
+      }
+    },
+    {
+      "file": "04.caves.stb",
+      "room_count": 1111,
+      "by_type": {
+        "DEFAULT": 1092,
+        "CHALLENGE": 19
+      },
+      "by_shape": {
+        "1x1": 708,
+        "1x2": 91,
+        "2x1": 80,
+        "2x2": 44,
+        "IH": 32,
+        "IV": 43,
+        "IIV": 16,
+        "IIH": 15,
+        "LTL": 20,
+        "LTR": 20,
+        "LBL": 22,
+        "LBR": 20
+      },
+      "by_difficulty": {
+        "1": 240,
+        "5": 308,
+        "10": 311,
+        "0": 195,
+        "15": 16,
+        "2": 1,
+        "20": 40
+      }
+    },
+    {
+      "file": "05.catacombs.stb",
+      "room_count": 1125,
+      "by_type": {
+        "DEFAULT": 1106,
+        "CHALLENGE": 19
+      },
+      "by_shape": {
+        "1x1": 728,
+        "1x2": 86,
+        "2x1": 78,
+        "2x2": 48,
+        "IH": 33,
+        "IV": 41,
+        "IIV": 16,
+        "IIH": 16,
+        "LTL": 20,
+        "LTR": 18,
+        "LBL": 20,
+        "LBR": 21
+      },
+      "by_difficulty": {
+        "1": 246,
+        "5": 381,
+        "10": 363,
+        "0": 82,
+        "15": 14,
+        "20": 39
+      }
+    },
+    {
+      "file": "06.flooded caves.stb",
+      "room_count": 1285,
+      "by_type": {
+        "DEFAULT": 1268,
+        "CHALLENGE": 17
+      },
+      "by_shape": {
+        "1x1": 824,
+        "1x2": 111,
+        "2x1": 94,
+        "2x2": 50,
+        "IH": 37,
+        "IV": 48,
+        "IIV": 17,
+        "IIH": 17,
+        "LTL": 21,
+        "LTR": 21,
+        "LBL": 24,
+        "LBR": 21
+      },
+      "by_difficulty": {
+        "1": 290,
+        "5": 422,
+        "10": 478,
+        "0": 36,
+        "2": 1,
+        "15": 14,
+        "20": 44
+      }
+    },
+    {
+      "file": "07.depths.stb",
+      "room_count": 1176,
+      "by_type": {
+        "DEFAULT": 1157,
+        "CHALLENGE": 19
+      },
+      "by_shape": {
+        "1x1": 755,
+        "1x2": 96,
+        "2x1": 79,
+        "2x2": 50,
+        "LTL": 21,
+        "LTR": 20,
+        "LBL": 20,
+        "LBR": 23,
+        "IH": 37,
+        "IV": 43,
+        "IIV": 14,
+        "IIH": 18
+      },
+      "by_difficulty": {
+        "1": 209,
+        "5": 370,
+        "10": 318,
+        "0": 228,
+        "15": 11,
+        "20": 40
+      }
+    },
+    {
+      "file": "08.necropolis.stb",
+      "room_count": 1198,
+      "by_type": {
+        "DEFAULT": 1179,
+        "CHALLENGE": 19
+      },
+      "by_shape": {
+        "1x1": 786,
+        "1x2": 99,
+        "2x1": 80,
+        "2x2": 46,
+        "IH": 38,
+        "IV": 43,
+        "IIV": 17,
+        "IIH": 16,
+        "LTL": 19,
+        "LTR": 18,
+        "LBL": 16,
+        "LBR": 20
+      },
+      "by_difficulty": {
+        "1": 246,
+        "5": 426,
+        "0": 67,
+        "10": 411,
+        "20": 39,
+        "15": 9
+      }
+    },
+    {
+      "file": "09.dank depths.stb",
+      "room_count": 1443,
+      "by_type": {
+        "DEFAULT": 1422,
+        "CHALLENGE": 21
+      },
+      "by_shape": {
+        "1x1": 955,
+        "1x2": 111,
+        "2x1": 87,
+        "2x2": 55,
+        "LTL": 25,
+        "LTR": 27,
+        "LBL": 23,
+        "LBR": 25,
+        "IH": 44,
+        "IV": 54,
+        "IIV": 18,
+        "IIH": 19
+      },
+      "by_difficulty": {
+        "1": 286,
+        "0": 2,
+        "5": 590,
+        "10": 520,
+        "20": 38,
+        "15": 7
+      }
+    },
+    {
+      "file": "10.womb.stb",
+      "room_count": 1012,
+      "by_type": {
+        "DEFAULT": 974,
+        "TREASURE": 20,
+        "CHALLENGE": 18
+      },
+      "by_shape": {
+        "1x1": 589,
+        "1x2": 102,
+        "2x1": 81,
+        "2x2": 65,
+        "LTL": 18,
+        "LTR": 19,
+        "LBL": 19,
+        "LBR": 19,
+        "IH": 31,
+        "IV": 41,
+        "IIV": 13,
+        "IIH": 15
+      },
+      "by_difficulty": {
+        "1": 222,
+        "5": 290,
+        "10": 291,
+        "0": 166,
+        "20": 36,
+        "15": 7
+      }
+    },
+    {
+      "file": "11.utero.stb",
+      "room_count": 1225,
+      "by_type": {
+        "DEFAULT": 1183,
+        "TREASURE": 19,
+        "CHALLENGE": 23
+      },
+      "by_shape": {
+        "1x1": 752,
+        "1x2": 119,
+        "2x1": 98,
+        "2x2": 69,
+        "IH": 32,
+        "IV": 50,
+        "IIV": 17,
+        "IIH": 17,
+        "LTL": 19,
+        "LTR": 18,
+        "LBL": 17,
+        "LBR": 17
+      },
+      "by_difficulty": {
+        "1": 275,
+        "5": 391,
+        "10": 471,
+        "0": 33,
+        "15": 16,
+        "20": 39
+      }
+    },
+    {
+      "file": "12.scarred womb.stb",
+      "room_count": 1159,
+      "by_type": {
+        "DEFAULT": 1122,
+        "TREASURE": 19,
+        "CHALLENGE": 18
+      },
+      "by_shape": {
+        "1x1": 669,
+        "1x2": 119,
+        "2x1": 99,
+        "2x2": 72,
+        "LTL": 22,
+        "LTR": 22,
+        "LBL": 21,
+        "LBR": 20,
+        "IH": 34,
+        "IV": 44,
+        "IIV": 18,
+        "IIH": 19
+      },
+      "by_difficulty": {
+        "1": 284,
+        "5": 385,
+        "10": 430,
+        "0": 8,
+        "20": 41,
+        "15": 11
+      }
+    },
+    {
+      "file": "13.blue womb.stb",
+      "room_count": 30,
+      "by_type": {
+        "DEFAULT": 26,
+        "SHOP": 2,
+        "TREASURE": 1,
+        "BOSS": 1
+      },
+      "by_shape": {
+        "1x2": 1,
+        "1x1": 22,
+        "IIV": 1,
+        "IV": 2,
+        "IH": 2,
+        "IIH": 1,
+        "2x2": 1
+      },
+      "by_difficulty": {
+        "0": 2,
+        "5": 17,
+        "10": 7,
+        "1": 4
+      }
+    },
+    {
+      "file": "14.sheol.stb",
+      "room_count": 644,
+      "by_type": {
+        "DEFAULT": 605,
+        "CHALLENGE": 17,
+        "TREASURE": 22
+      },
+      "by_shape": {
+        "1x1": 413,
+        "1x2": 60,
+        "2x1": 47,
+        "2x2": 22,
+        "IH": 21,
+        "IV": 40,
+        "LTL": 9,
+        "LTR": 8,
+        "LBL": 6,
+        "LBR": 6,
+        "IIV": 6,
+        "IIH": 6
+      },
+      "by_difficulty": {
+        "5": 517,
+        "10": 52,
+        "20": 40,
+        "1": 31,
+        "15": 4
+      }
+    },
+    {
+      "file": "15.cathedral.stb",
+      "room_count": 623,
+      "by_type": {
+        "DEFAULT": 584,
+        "CHALLENGE": 16,
+        "TREASURE": 23
+      },
+      "by_shape": {
+        "1x1": 409,
+        "1x2": 48,
+        "2x1": 36,
+        "2x2": 26,
+        "IV": 33,
+        "IH": 24,
+        "LTL": 9,
+        "LTR": 9,
+        "LBL": 8,
+        "LBR": 8,
+        "IIV": 8,
+        "IIH": 5
+      },
+      "by_difficulty": {
+        "5": 529,
+        "1": 33,
+        "20": 38,
+        "10": 19,
+        "15": 4
+      }
+    },
+    {
+      "file": "16.dark room.stb",
+      "room_count": 212,
+      "by_type": {
+        "DEFAULT": 212
+      },
+      "by_shape": {
+        "1x1": 74,
+        "1x2": 27,
+        "2x1": 26,
+        "2x2": 19,
+        "IH": 22,
+        "IV": 23,
+        "LTL": 3,
+        "LTR": 3,
+        "LBL": 3,
+        "LBR": 3,
+        "IIV": 4,
+        "IIH": 5
+      },
+      "by_difficulty": {
+        "5": 147,
+        "10": 42,
+        "1": 20,
+        "15": 3
+      }
+    },
+    {
+      "file": "17.chest.stb",
+      "room_count": 206,
+      "by_type": {
+        "DEFAULT": 206
+      },
+      "by_shape": {
+        "1x1": 83,
+        "1x2": 22,
+        "2x1": 22,
+        "2x2": 13,
+        "IH": 20,
+        "IV": 22,
+        "LTL": 3,
+        "LTR": 4,
+        "LBL": 4,
+        "LBR": 4,
+        "IIV": 4,
+        "IIH": 5
+      },
+      "by_difficulty": {
+        "5": 149,
+        "1": 26,
+        "10": 31
+      }
+    },
+    {
+      "file": "26.the void.stb",
+      "room_count": 134,
+      "by_type": {
+        "DEFAULT": 134
+      },
+      "by_shape": {
+        "2x1": 13,
+        "1x1": 91,
+        "LTR": 1,
+        "2x2": 8,
+        "1x2": 10,
+        "IV": 6,
+        "IH": 5
+      },
+      "by_difficulty": {
+        "5": 74,
+        "1": 20,
+        "10": 37,
+        "15": 3
+      }
+    },
+    {
+      "file": "27.downpour.stb",
+      "room_count": 762,
+      "by_type": {
+        "DEFAULT": 703,
+        "TREASURE": 32,
+        "SECRET": 12,
+        "CHALLENGE": 15
+      },
+      "by_shape": {
+        "1x1": 529,
+        "IV": 45,
+        "IH": 25,
+        "1x2": 40,
+        "IIV": 10,
+        "2x1": 36,
+        "IIH": 7,
+        "2x2": 17,
+        "LTL": 13,
+        "LTR": 13,
+        "LBL": 14,
+        "LBR": 13
+      },
+      "by_difficulty": {
+        "1": 89,
+        "5": 400,
+        "10": 242,
+        "15": 29,
+        "0": 2
+      }
+    },
+    {
+      "file": "28.dross.stb",
+      "room_count": 917,
+      "by_type": {
+        "DEFAULT": 856,
+        "TREASURE": 34,
+        "SECRET": 11,
+        "CHALLENGE": 16
+      },
+      "by_shape": {
+        "1x1": 650,
+        "IV": 42,
+        "IH": 24,
+        "1x2": 60,
+        "IIV": 10,
+        "2x1": 49,
+        "IIH": 8,
+        "2x2": 19,
+        "LTL": 16,
+        "LTR": 12,
+        "LBL": 14,
+        "LBR": 13
+      },
+      "by_difficulty": {
+        "5": 505,
+        "1": 86,
+        "10": 304,
+        "15": 20,
+        "0": 2
+      }
+    },
+    {
+      "file": "29.mines.stb",
+      "room_count": 930,
+      "by_type": {
+        "DEFAULT": 838,
+        "TREASURE": 33,
+        "SECRET": 11,
+        "CHALLENGE": 48
+      },
+      "by_shape": {
+        "1x1": 573,
+        "IV": 32,
+        "IH": 23,
+        "1x2": 86,
+        "IIV": 38,
+        "2x1": 36,
+        "IIH": 32,
+        "2x2": 65,
+        "LTL": 12,
+        "LTR": 11,
+        "LBL": 11,
+        "LBR": 11
+      },
+      "by_difficulty": {
+        "1": 115,
+        "5": 374,
+        "10": 220,
+        "15": 53,
+        "0": 168
+      }
+    },
+    {
+      "file": "30.ashpit.stb",
+      "room_count": 919,
+      "by_type": {
+        "DEFAULT": 822,
+        "TREASURE": 34,
+        "SECRET": 11,
+        "CHALLENGE": 52
+      },
+      "by_shape": {
+        "1x1": 638,
+        "IV": 31,
+        "IH": 24,
+        "1x2": 90,
+        "IIV": 10,
+        "2x1": 47,
+        "IIH": 9,
+        "2x2": 27,
+        "LTL": 10,
+        "LTR": 12,
+        "LBL": 11,
+        "LBR": 10
+      },
+      "by_difficulty": {
+        "5": 432,
+        "1": 105,
+        "10": 340,
+        "15": 33,
+        "0": 9
+      }
+    },
+    {
+      "file": "31.mausoleum.stb",
+      "room_count": 739,
+      "by_type": {
+        "DEFAULT": 667,
+        "TREASURE": 31,
+        "SECRET": 11,
+        "CHALLENGE": 17,
+        "TELEPORTER": 6,
+        "TELEPORTER_EXIT": 6,
+        "BOSS": 1
+      },
+      "by_shape": {
+        "1x1": 543,
+        "IV": 27,
+        "IH": 17,
+        "1x2": 43,
+        "IIV": 5,
+        "2x1": 32,
+        "IIH": 4,
+        "2x2": 18,
+        "LTL": 13,
+        "LTR": 13,
+        "LBL": 11,
+        "LBR": 13
+      },
+      "by_difficulty": {
+        "10": 303,
+        "1": 86,
+        "5": 328,
+        "15": 22
+      }
+    },
+    {
+      "file": "32.gehenna.stb",
+      "room_count": 892,
+      "by_type": {
+        "DEFAULT": 820,
+        "TREASURE": 30,
+        "SECRET": 11,
+        "CHALLENGE": 19,
+        "TELEPORTER": 6,
+        "TELEPORTER_EXIT": 6
+      },
+      "by_shape": {
+        "1x1": 657,
+        "IV": 28,
+        "IH": 18,
+        "1x2": 55,
+        "IIV": 8,
+        "2x1": 45,
+        "IIH": 7,
+        "2x2": 21,
+        "LTL": 14,
+        "LTR": 13,
+        "LBL": 13,
+        "LBR": 13
+      },
+      "by_difficulty": {
+        "5": 375,
+        "10": 377,
+        "1": 119,
+        "15": 21
+      }
+    },
+    {
+      "file": "33.corpse.stb",
+      "room_count": 625,
+      "by_type": {
+        "DEFAULT": 561,
+        "CHALLENGE": 21,
+        "BOSS": 1,
+        "TREASURE": 31,
+        "SECRET": 11
+      },
+      "by_shape": {
+        "1x1": 440,
+        "IV": 20,
+        "IH": 12,
+        "1x2": 41,
+        "IIV": 8,
+        "2x1": 33,
+        "IIH": 9,
+        "2x2": 26,
+        "LTL": 8,
+        "LTR": 9,
+        "LBL": 9,
+        "LBR": 10
+      },
+      "by_difficulty": {
+        "5": 248,
+        "10": 268,
+        "15": 18,
+        "1": 91
+      }
+    },
+    {
+      "file": "34.mortis.stb",
+      "room_count": 1,
+      "by_type": {
+        "DEFAULT": 1
+      },
+      "by_shape": {
+        "1x1": 1
+      },
+      "by_difficulty": {
+        "5": 1
+      }
+    },
+    {
+      "file": "35.home.stb",
+      "room_count": 39,
+      "by_type": {
+        "DEFAULT": 33,
+        "DUNGEON": 6
+      },
+      "by_shape": {
+        "1x1": 23,
+        "IIV": 1,
+        "1x2": 7,
+        "IH": 3,
+        "2x1": 3,
+        "2x2": 2
+      },
+      "by_difficulty": {
+        "5": 38,
+        "0": 1
+      }
+    },
+    {
+      "file": "36.backwards.stb",
+      "room_count": 512,
+      "by_type": {
+        "DEFAULT": 512
+      },
+      "by_shape": {
+        "1x1": 367,
+        "IV": 8,
+        "IH": 6,
+        "1x2": 48,
+        "2x1": 48,
+        "2x2": 35
+      },
+      "by_difficulty": {
+        "1": 271,
+        "0": 6,
+        "10": 235
+      }
+    },
+    {
+      "file": "greed/00.special rooms.stb",
+      "room_count": 180,
+      "by_type": {
+        "SHOP": 25,
+        "TREASURE": 17,
+        "SUPERSECRET": 28,
+        "CURSE": 24,
+        "DEVIL": 20,
+        "ANGEL": 14,
+        "GREED_EXIT": 26,
+        "ISAACS": 1,
+        "BLUE": 25
+      },
+      "by_shape": {
+        "2x1": 36,
+        "1x1": 130,
+        "1x2": 10,
+        "IIV": 2,
+        "IIH": 2
+      },
+      "by_difficulty": {
+        "1": 179,
+        "0": 1
+      }
+    },
+    {
+      "file": "greed/01.basement.stb",
+      "room_count": 247,
+      "by_type": {
+        "DEFAULT": 10,
+        "CHALLENGE": 176,
+        "BOSS": 61
+      },
+      "by_shape": {
+        "1x2": 247
+      },
+      "by_difficulty": {
+        "1": 91,
+        "5": 72,
+        "10": 67,
+        "0": 17
+      }
+    },
+    {
+      "file": "greed/02.cellar.stb",
+      "room_count": 212,
+      "by_type": {
+        "DEFAULT": 10,
+        "CHALLENGE": 151,
+        "BOSS": 51
+      },
+      "by_shape": {
+        "1x2": 212
+      },
+      "by_difficulty": {
+        "1": 75,
+        "5": 57,
+        "10": 66,
+        "0": 14
+      }
+    },
+    {
+      "file": "greed/03.burning basement.stb",
+      "room_count": 315,
+      "by_type": {
+        "DEFAULT": 10,
+        "CHALLENGE": 219,
+        "BOSS": 86
+      },
+      "by_shape": {
+        "1x2": 315
+      },
+      "by_difficulty": {
+        "1": 106,
+        "5": 94,
+        "10": 98,
+        "0": 17
+      }
+    },
+    {
+      "file": "greed/04.caves.stb",
+      "room_count": 208,
+      "by_type": {
+        "DEFAULT": 10,
+        "CHALLENGE": 143,
+        "BOSS": 55
+      },
+      "by_shape": {
+        "1x2": 208
+      },
+      "by_difficulty": {
+        "1": 73,
+        "5": 59,
+        "10": 62,
+        "0": 14
+      }
+    },
+    {
+      "file": "greed/05.catacombs.stb",
+      "room_count": 259,
+      "by_type": {
+        "DEFAULT": 10,
+        "CHALLENGE": 186,
+        "BOSS": 63
+      },
+      "by_shape": {
+        "1x2": 259
+      },
+      "by_difficulty": {
+        "1": 88,
+        "5": 76,
+        "10": 80,
+        "0": 15
+      }
+    },
+    {
+      "file": "greed/06.flooded caves.stb",
+      "room_count": 320,
+      "by_type": {
+        "DEFAULT": 10,
+        "CHALLENGE": 211,
+        "BOSS": 99
+      },
+      "by_shape": {
+        "1x2": 320
+      },
+      "by_difficulty": {
+        "1": 108,
+        "5": 95,
+        "10": 102,
+        "0": 15
+      }
+    },
+    {
+      "file": "greed/07.depths.stb",
+      "room_count": 179,
+      "by_type": {
+        "DEFAULT": 11,
+        "CHALLENGE": 126,
+        "BOSS": 42
+      },
+      "by_shape": {
+        "1x2": 179
+      },
+      "by_difficulty": {
+        "1": 55,
+        "5": 58,
+        "10": 58,
+        "0": 8
+      }
+    },
+    {
+      "file": "greed/08.necropolis.stb",
+      "room_count": 267,
+      "by_type": {
+        "DEFAULT": 11,
+        "CHALLENGE": 186,
+        "BOSS": 70
+      },
+      "by_shape": {
+        "1x2": 267
+      },
+      "by_difficulty": {
+        "1": 91,
+        "5": 80,
+        "10": 82,
+        "0": 14
+      }
+    },
+    {
+      "file": "greed/09.dank depths.stb",
+      "room_count": 333,
+      "by_type": {
+        "DEFAULT": 11,
+        "CHALLENGE": 226,
+        "BOSS": 96
+      },
+      "by_shape": {
+        "1x2": 333
+      },
+      "by_difficulty": {
+        "1": 111,
+        "5": 104,
+        "10": 103,
+        "0": 15
+      }
+    },
+    {
+      "file": "greed/10.womb.stb",
+      "room_count": 205,
+      "by_type": {
+        "DEFAULT": 11,
+        "CHALLENGE": 121,
+        "BOSS": 73
+      },
+      "by_shape": {
+        "1x2": 205
+      },
+      "by_difficulty": {
+        "1": 82,
+        "5": 57,
+        "10": 58,
+        "0": 8
+      }
+    },
+    {
+      "file": "greed/11.utero.stb",
+      "room_count": 248,
+      "by_type": {
+        "DEFAULT": 11,
+        "CHALLENGE": 176,
+        "BOSS": 61
+      },
+      "by_shape": {
+        "1x2": 248
+      },
+      "by_difficulty": {
+        "1": 85,
+        "5": 74,
+        "10": 77,
+        "0": 12
+      }
+    },
+    {
+      "file": "greed/12.scarred womb.stb",
+      "room_count": 331,
+      "by_type": {
+        "DEFAULT": 11,
+        "CHALLENGE": 221,
+        "BOSS": 99
+      },
+      "by_shape": {
+        "1x2": 331
+      },
+      "by_difficulty": {
+        "1": 111,
+        "5": 104,
+        "10": 101,
+        "0": 15
+      }
+    },
+    {
+      "file": "greed/14.sheol.stb",
+      "room_count": 325,
+      "by_type": {
+        "DEFAULT": 11,
+        "CHALLENGE": 216,
+        "BOSS": 98
+      },
+      "by_shape": {
+        "1x2": 325
+      },
+      "by_difficulty": {
+        "1": 112,
+        "5": 107,
+        "10": 105,
+        "0": 1
+      }
+    },
+    {
+      "file": "greed/24.the shop.stb",
+      "room_count": 262,
+      "by_type": {
+        "DEFAULT": 10,
+        "CHALLENGE": 188,
+        "BOSS": 64
+      },
+      "by_shape": {
+        "1x2": 262
+      },
+      "by_difficulty": {
+        "1": 101,
+        "5": 87,
+        "10": 74
+      }
+    },
+    {
+      "file": "greed/25.ultra greed.stb",
+      "room_count": 13,
+      "by_type": {
+        "DEFAULT": 1,
+        "BOSS": 12
+      },
+      "by_shape": {
+        "1x1": 12,
+        "1x2": 1
+      },
+      "by_difficulty": {
+        "1": 13
+      }
+    },
+    {
+      "file": "greed/27.downpour.stb",
+      "room_count": 136,
+      "by_type": {
+        "DEFAULT": 6,
+        "CHALLENGE": 121,
+        "BOSS": 4,
+        "TREASURE": 5
+      },
+      "by_shape": {
+        "1x2": 131,
+        "1x1": 5
+      },
+      "by_difficulty": {
+        "1": 55,
+        "5": 40,
+        "10": 41
+      }
+    },
+    {
+      "file": "greed/28.dross.stb",
+      "room_count": 137,
+      "by_type": {
+        "DEFAULT": 6,
+        "CHALLENGE": 121,
+        "BOSS": 5,
+        "TREASURE": 5
+      },
+      "by_shape": {
+        "1x2": 132,
+        "1x1": 5
+      },
+      "by_difficulty": {
+        "1": 56,
+        "5": 40,
+        "10": 41
+      }
+    },
+    {
+      "file": "greed/29.mines.stb",
+      "room_count": 135,
+      "by_type": {
+        "DEFAULT": 6,
+        "CHALLENGE": 121,
+        "BOSS": 3,
+        "TREASURE": 5
+      },
+      "by_shape": {
+        "1x2": 130,
+        "1x1": 5
+      },
+      "by_difficulty": {
+        "1": 46,
+        "5": 48,
+        "10": 41
+      }
+    },
+    {
+      "file": "greed/30.ashpit.stb",
+      "room_count": 135,
+      "by_type": {
+        "DEFAULT": 6,
+        "CHALLENGE": 121,
+        "BOSS": 3,
+        "TREASURE": 5
+      },
+      "by_shape": {
+        "1x2": 130,
+        "1x1": 5
+      },
+      "by_difficulty": {
+        "1": 46,
+        "5": 48,
+        "10": 41
+      }
+    },
+    {
+      "file": "greed/31.mausoleum.stb",
+      "room_count": 134,
+      "by_type": {
+        "DEFAULT": 6,
+        "CHALLENGE": 121,
+        "BOSS": 2,
+        "TREASURE": 5
+      },
+      "by_shape": {
+        "1x2": 129,
+        "1x1": 5
+      },
+      "by_difficulty": {
+        "1": 53,
+        "5": 40,
+        "10": 41
+      }
+    },
+    {
+      "file": "greed/32.gehenna.stb",
+      "room_count": 8,
+      "by_type": {
+        "DEFAULT": 7,
+        "BOSS": 1
+      },
+      "by_shape": {
+        "1x2": 8
+      },
+      "by_difficulty": {
+        "1": 7,
+        "5": 1
+      }
+    },
+    {
+      "file": "greed/33.corpse.stb",
+      "room_count": 8,
+      "by_type": {
+        "DEFAULT": 7,
+        "BOSS": 1
+      },
+      "by_shape": {
+        "1x2": 8
+      },
+      "by_difficulty": {
+        "1": 7,
+        "5": 1
+      }
+    },
+    {
+      "file": "greed/34.mortis.stb",
+      "room_count": 8,
+      "by_type": {
+        "DEFAULT": 7,
+        "BOSS": 1
+      },
+      "by_shape": {
+        "1x2": 8
+      },
+      "by_difficulty": {
+        "1": 7,
+        "5": 1
+      }
+    }
+  ],
+  "all_by_type": {
+    "DEFAULT": 21879,
+    "CHALLENGE": 3642,
+    "BOSS": 1617,
+    "TREASURE": 427,
+    "SECRET": 117,
+    "MINIBOSS": 87,
+    "CURSE": 65,
+    "SUPERSECRET": 61,
+    "DEVIL": 58,
+    "ARCADE": 52,
+    "BLUE": 50,
+    "CHEST": 49,
+    "SHOP": 45,
+    "ANGEL": 43,
+    "ERROR": 33,
+    "ISAACS": 32,
+    "BARREN": 29,
+    "GREED_EXIT": 26,
+    "DUNGEON": 22,
+    "DICE": 21,
+    "SECRET_EXIT": 19,
+    "LIBRARY": 18,
+    "SACRIFICE": 13,
+    "BLACK_MARKET": 12,
+    "TELEPORTER": 12,
+    "TELEPORTER_EXIT": 12,
+    "ULTRASECRET": 9,
+    "BOSSRUSH": 7,
+    "PLANETARIUM": 7
+  },
+  "all_by_shape": {
+    "1x1": 15825,
+    "1x2": 6352,
+    "2x1": 1594,
+    "2x2": 976,
+    "IV": 965,
+    "IH": 711,
+    "LTL": 356,
+    "LTR": 352,
+    "LBR": 350,
+    "LBL": 345,
+    "IIV": 324,
+    "IIH": 314
+  },
+  "all_by_difficulty": {
+    "0": 1447,
+    "1": 7227,
+    "10": 8580,
+    "15": 355,
+    "2": 11,
+    "20": 560,
+    "5": 10284
+  }
+}
