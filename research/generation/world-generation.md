@@ -139,12 +139,111 @@ Found via string reference analysis (LevelGenerator debug strings):
 | `0x009B0B00` | ~120B | `get_neighbor_candidates: out of bounds` — neighbor search |
 | `0x009B1220` | ~1.3KB | `try_resize_room`, `try_resize_endroom` — large room resize logic |
 
-### Binary Functions to Investigate
+### Decompilation Analysis of 0x00739370 (Main LevelGenerator)
 
-- `0x00739370` — main LevelGenerator function (PRIORITY)
-- `Level:QueryRoomTypeIndex` (Lua API → C++ function, address TBD)
-- Functions calling `FUN_006ef890` (RNG step) related to level generation
-- `FUN_00952410` / `FUN_00959720` (Game creation — from research_log)
+**Signature:** `undefined4 __thiscall FUN_00739370(int *param_1, int param_2, uint *param_3, undefined4 param_4)`
+
+- `param_1` = Level/Generation state struct (contains stage info at [0], [1], RNG at offset 0x60b5)
+- `param_2` = unknown (passed as local_e4)
+- `param_3` = door count / generation params
+- `param_4` = unknown (passed as local_13c)
+
+#### Key Helper Functions
+
+| Function | Role |
+|----------|------|
+| `FUN_0082c7d0` | **Room query** — search for a room by type, shape, difficulty, doors |
+| `FUN_0082cdd0` | **Room query (variant)** — similar, with extra params |
+| `FUN_0082c720` | **Room query (simple)** — fewer params, possibly fallback |
+| `FUN_009ae0e0` | **Get room descriptor** — extract room layout from query result |
+| `FUN_004288a0` | **Room pool query** — check available rooms by difficulty |
+| `FUN_00738ab0` | **Place room** — register room in the level grid |
+| `FUN_007e90f0` | **Get random value** — possibly `rand()` or RNG fetch |
+| `FUN_007e9020` | **Random range** — random(0..N-1) |
+
+#### RNG Usage
+
+RNG step is **inlined** (not a call to FUN_006ef890). Pattern:
+```c
+uVar6 = *puVar18;           // read seed
+if (uVar6 == 0) error("RNG Seed is zero!");
+uVar6 ^= uVar6 >> (shift_a & 0x1f);
+uVar6 ^= uVar6 << (shift_b & 0x1f);
+uVar6 ^= uVar6 >> (shift_c & 0x1f);
+*puVar18 = uVar6;           // write back
+```
+
+**50 inline RNG steps** found in the function. This means the function
+consumes 50+ random numbers during level generation.
+
+#### Room Placement Sequence
+
+The function places rooms in this order (by RoomType):
+
+| Order | RoomType | ID | Count | Notes |
+|-------|----------|----|-------|-------|
+| 1 | BOSS | 5 | 2 | First room placed; boss room selection |
+| 2 | DEFAULT | 1 | 5 | Normal rooms (bulk of the level) |
+| 3 | SUPERSECRET | 8 | 1 | |
+| 4 | PLANETARIUM | 24 | 1 | Repentance feature |
+| 5 | DICE | 21 | 1 | Repentance feature |
+| 6 | TREASURE | 4 | 2 | Via FUN_0082cdd0 |
+| 7 | SECRET | 7 | 1 | Via FUN_0082cdd0 |
+| 8 | ULTRASECRET | 29 | 1 | Red secret room (Repentance) |
+| 9 | SHOP | 2 | 2 | |
+| 10 | ERROR | 3 | 1 | |
+| 11 | MINIBOSS | 6 | 2 | |
+| 12 | ARCADE | 9 | 1 | |
+| 13 | CURSE | 10 | 2 | |
+| 14 | CHALLENGE | 11 | 1 | |
+| 15 | LIBRARY | 12 | 1 | |
+| 16 | SACRIFICE | 13 | 1 | |
+| 17 | ANGEL | 15 | 1 | |
+| 18 | DUNGEON | 16 | 1 | |
+| 19 | BOSSRUSH | 17 | 1 | |
+| 20 | BLACK_MARKET | 22 | 1 | |
+
+22 room placement calls (`FUN_00738ab0`) total.
+
+#### Special Logic Detected
+
+1. **Boss room selection** (lines 118-146): Uses `FUN_00422830` to find matching
+   boss for current stage, then `FUN_00739080` to find boss room. Warning if not found.
+
+2. **Curse of the Labyrinth** (line 117): `*(char *)(iVar3 + 0x74)` check —
+   if true and stage == 0xB (Home), different logic path.
+
+3. **Room count formula** (line 104): `iVar8 = *param_1` (stage number),
+   `iVar7 = param_1[1]` (stage type). Used for room count calculation.
+
+4. **Difficulty scaling** (lines 2234+): `local_dc = 1.0`, modified by
+   achievements (`FUN_004217a0` checks), +0.05 per difficulty level.
+   Formula: `(local_dc - count * 0.05) * 0.33333334` — probability check.
+
+5. **Champion enemies** (lines 2234+): `FUN_007e9020(1000)` — random check
+   with 1/1000 base probability, modified by difficulty.
+
+6. **Room shape pool** (lines 155-191): Array of shape IDs for stage 0xC
+   (Home/Chest), including 0x3c, 0x2b, 0x32, 0x17, 0x1a, 0x43, 0x45, etc.
+
+#### Parameters of FUN_0082c7d0 (Room Query)
+
+```c
+FUN_0082c7d0(
+    seed,           // RNG value for deterministic selection
+    1,              // unknown (always 1)
+    0 or 0xd,       // dimension or mode
+    room_type,      // RoomType enum (1=DEFAULT, 2=SHOP, 5=BOSS, etc.)
+    0xd,            // max shape (13 = NUM_ROOMSHAPES)
+    0,              // min shape
+    0xffffffff,     // unknown
+    min_doors,      // minimum door count
+    max_doors,      // maximum door count (10 = all doors)
+    &result,        // output: room descriptor
+    extra_param,    // room-type-specific filter
+    0xffffffff      // unknown
+);
+```
 
 ---
 
