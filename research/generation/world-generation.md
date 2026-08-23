@@ -450,13 +450,98 @@ FUN_0082c7d0(
 | 11 | LBL | L-shape bottom-left |
 | 12 | LBR | L-shape bottom-right |
 
-### Room Data
+### Room Data Format — STB (Stage Binary)
 
-- `rooms.a` (655 KB) — packed archive of room layouts
-- Archive format: `ARCH000\x01` (custom Isaac format)
-- Contains: grid layout (pits, fires, boulders), enemy spawns, doors
-- 3 difficulty pools: easy, medium, hard
-- Stage 1 of chapter: easy + medium; Stage 2: medium + hard
+**Source:** Basement Renovator source code (`roomconvert.py`)
+
+STB files are the binary room format used by the game. There are 3 variants:
+- **STB1** — Afterbirth+ / Repentance format (current)
+- **STB2** — Antibirth format
+- **Rebirth** — Original format (no magic, just room count)
+
+#### STB1 Format (Afterbirth+/Repentance)
+
+```
+Header:
+  magic:     4 bytes  "STB1"
+  num_rooms: uint32
+
+Per Room:
+  type:       int32    RoomType enum (1=DEFAULT, 2=SHOP, 5=BOSS, etc.)
+  variant:    int32    Room variant ID
+  subtype:    int32    Room subtype
+  difficulty: byte     0=easy, 1=medium, 2=hard
+  name_len:   uint16   Length of room name
+  name:       bytes    Room name (name_len bytes)
+  weight:     float32  Spawn weight
+  width:      byte     Room width (grid cells, excluding walls)
+  height:     byte     Room height (grid cells, excluding walls)
+  shape:      byte     RoomShape enum (1=1x1, 4=1x2, 6=2x1, 8=2x2, etc.)
+  num_doors:  byte     Number of doors
+  num_spawns: uint16   Number of entity spawn points
+
+Per Door:
+  x:      int16    Door X position (1-indexed)
+  y:      int16    Door Y position (1-indexed)
+  exists: byte     1=door exists, 0=no door
+
+Per Spawn Point:
+  x:           int16    Entity X position (1-indexed)
+  y:           int16    Entity Y position (1-indexed)
+  num_entities: byte    Number of stacked entities at this position
+
+Per Entity:
+  type:    uint16   Entity type (1000+ = grid entity like rocks/spikes)
+  variant: uint16   Entity variant
+  subtype: uint16   Entity subtype
+  weight:  float32  Spawn weight
+```
+
+#### Room Shapes (from decompilation + BR source)
+
+| Shape | ID | Dimensions (w×h) | Description |
+|-------|----|-------------------|-------------|
+| 1x1 | 1 | 13×7 | Standard room |
+| IH | 2 | 15×7 | Horizontal corridor |
+| IV | 3 | 7×15 | Vertical corridor |
+| 1x2 | 4 | 7×13 | Vertical big room |
+| IIV | 5 | 7×13 | Vertical narrow big |
+| 2x1 | 6 | 13×7 | Horizontal big room |
+| IIH | 7 | 13×7 | Horizontal narrow big |
+| 2x2 | 8 | 13×13 | Large square room |
+| LTL | 9 | 13×13 | L-shape top-left |
+| LTR | 10 | 13×13 | L-shape top-right |
+| LBL | 11 | 13×13 | L-shape bottom-left |
+| LBR | 12 | 13×13 | L-shape bottom-right |
+
+#### Room Data Files
+
+| File | Stage | Size |
+|------|-------|------|
+| `00.special rooms.stb` | Special rooms | 367 KB |
+| `01.basement.stb` | Basement | 553 KB |
+| `02.cellar.stb` | Cellar | 563 KB |
+| `03.burning basement.stb` | Burning Basement | 608 KB |
+| `04.caves.stb` | Caves | 733 KB |
+| ... | ... | ... |
+| `35.home.stb` | Home | — |
+| `36.backwards.stb` | Backwards | — |
+
+All files are inside `rooms.a` archive (ARCH000 format) or available as
+extracted `.stb` files from the official ResourceExtractor tool.
+
+#### Archive Format (ARCH000)
+
+The `.a` archives use a custom format with:
+- Magic: `ARCH000\x01` (8 bytes)
+- Files indexed by **djb2 hash** of lowercase path
+- **FNV variant** (constant 0x5BB2220E) for sub-hash lookup
+- Data stored in 1024-byte chunks with compression types:
+  - Type 0: XOR with mutating key (256 DWORD blocks)
+  - Type 1: LZW compression
+  - Type 2: MiniZ/zlib compression
+  - Type 5: XOR with 128-byte key table
+- Class: `KAGE::Filesys::ArchivedFile`
 
 ### Lua API
 
@@ -464,6 +549,18 @@ FUN_0082c7d0(
 -- Level:QueryRoomTypeIndex selects a room from the pool
 Level:QueryRoomTypeIndex(RoomType, Visited, RNG, IgnoreGroup)
 ```
+
+### Room Layout Selection (from decompilation)
+
+The main LevelGenerator function (`0x00739370`) uses:
+- `FUN_0082c7d0(seed, 1, mode, room_type, max_shape, 0, -1, min_doors, max_doors, &result, filter, -1)`
+  to query rooms by type and shape
+- `FUN_009ae0e0(room_entry + 0x48, room_entry + 0x38)` to get room descriptor
+- `FUN_004288a0(&pool, &difficulty)` to check room pool availability
+- `FUN_00738ab0(room_desc, room_entry, seed, extra, 0)` to place the selected room
+
+Room selection is **seeded** — each call to `FUN_0082c7d0` receives the current
+RNG value, making selection deterministic for a given seed.
 
 ---
 
