@@ -1,0 +1,6 @@
+<metadata>
+    <name>Isaac Atlas Dumper</name>
+    <description>Dumps world generation data (floors, rooms, entities, items) for verification with the Isaac Atlas engine.</description>
+    <version>1.0</version>
+    <directory>isaac-atlas-dumper</directory>
+</metadata>
