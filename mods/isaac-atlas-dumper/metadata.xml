@@ -1,6 +1,6 @@
 <metadata>
     <name>Isaac Atlas Dumper</name>
-    <description>Auto-dumps ALL floors of a run into one JSON file via stage console commands. Press F9 to start.</description>
-    <version>2.0</version>
+    <description>Auto-dumps ALL floors (stage 1-12) into one JSON file. Starts automatically 3s after run begins.</description>
+    <version>2.1</version>
     <directory>isaac-atlas-dumper</directory>
 </metadata>

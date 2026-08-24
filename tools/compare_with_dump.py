@@ -192,6 +192,67 @@ def compare_floor(seed_uint, stage, dump_floor, selector, boss_engine,
     return len(eng_idx), len(dump_idx), match_v, len(common)
 
 
+def compare_with_dump(dump_file: str | Path, stage: int | None = None):
+    """Compare engine output with a game dump file.
+
+    Args:
+        dump_file: Path to run_<seed>.json file
+        stage: Optional specific stage to compare (default: all stages)
+    """
+    dump_path = Path(dump_file)
+    if not dump_path.exists():
+        print(f"Файл дампа не найден: {dump_path}")
+        return
+
+    # Load dump
+    try:
+        run = json.loads(dump_path.read_text(encoding="utf-8"))
+    except Exception as e:
+        print(f"Ошибка чтения дампа: {e}")
+        return
+
+    seed_str = run.get("seed", "")
+    if not seed_str:
+        print("В дампе отсутствует поле 'seed'")
+        return
+
+    seed_uint = decode_seed(seed_str)
+    print(f"Сид: {seed_str} -> 0x{seed_uint:08X} ({seed_uint})")
+
+    floors = {f.get("stage"): f for f in run.get("floors", [])}
+    if not floors:
+        print("В дампе нет этажей (floors пуст).")
+        return
+
+    print(f"Этажей в дампе: {sorted(floors.keys())}")
+
+    # Initialize engines
+    selector = RoomSelector(Path("research/generation/room_database"))
+    boss_engine = BossEngine(create_default_boss_pools())
+    boss_engine.set_achievements({6, 10, 0x89})
+    item_engine = ItemPoolEngine(create_default_pools())
+    trinket_engine = TrinketEngine()
+    trinket_engine._init_default_pool()
+    card_engine = CardEngine()
+    card_engine._init_default_cards()
+
+    # Compare stages
+    stages = [stage] if stage else sorted(floors.keys())
+    summary = []
+    for stg in stages:
+        if stg not in floors:
+            print(f"Дамп этажа {stg} не найден.")
+            continue
+        summary.append(compare_floor(
+            seed_uint, stg, floors[stg], selector, boss_engine,
+            item_engine, trinket_engine, card_engine,
+        ))
+
+    print("\n=== Сводка ===")
+    for r_eng, r_game, vm, vt in summary:
+        print(f"Комнаты engine={r_eng} game={r_game} | варианты {vm}/{vt}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Сравнение движка Isaac Atlas с игровыми дампами")
     parser.add_argument("--dumps", required=True, help="папка с JSON-дампами мода")
@@ -204,44 +265,16 @@ def main():
         print(f"Папка дампов не найдена: {dump_dir}")
         sys.exit(1)
 
-    seed_uint = decode_seed(args.seed)
-    print(f"Сид: {args.seed} -> 0x{seed_uint:08X} ({seed_uint})")
-
     run = load_run_dump(dump_dir, args.seed)
     if not run:
         print("Дамп run_<seed>.json не найден. Проверьте, что мод v2 запускался с этим сидом.")
         sys.exit(1)
 
-    floors = {f.get("stage"): f for f in run.get("floors", [])}
-    if not floors:
-        print("В дампе нет этажей (floors пуст).")
-        sys.exit(1)
+    seed_uint = decode_seed(args.seed)
+    print(f"Сид: {args.seed} -> 0x{seed_uint:08X} ({seed_uint})")
 
-    print(f"Этажей в дампе: {sorted(floors.keys())}")
-
-    selector = RoomSelector(Path("research/generation/room_database"))
-    boss_engine = BossEngine(create_default_boss_pools())
-    boss_engine.set_achievements({6, 10, 0x89})
-    item_engine = ItemPoolEngine(create_default_pools())
-    trinket_engine = TrinketEngine()
-    trinket_engine._init_default_pool()
-    card_engine = CardEngine()
-    card_engine._init_default_cards()
-
-    stages = [args.stage] if args.stage else sorted(floors.keys())
-    summary = []
-    for stage in stages:
-        if stage not in floors:
-            print(f"Дамп этажа {stage} не найден.")
-            continue
-        summary.append(compare_floor(
-            seed_uint, stage, floors[stage], selector, boss_engine,
-            item_engine, trinket_engine, card_engine,
-        ))
-
-    print("\n=== Сводка ===")
-    for r_eng, r_game, vm, vt in summary:
-        print(f"Комнаты engine={r_eng} game={r_game} | варианты {vm}/{vt}")
+    # Use the new function
+    compare_with_dump(dump_dir / f"run_{args.seed}.json", args.stage)
 
 
 if __name__ == "__main__":
