@@ -1,26 +1,29 @@
 -- =============================================================================
--- Isaac Atlas Dumper v2.0 — авто-дамп всех этажей забега
+-- Isaac Atlas Dumper v2.1 — авто-дамп всех этажей забега
 -- -----------------------------------------------------------------------------
 -- Мод для TBoI: Repentance+.
 --
--- Схема работы:
+-- Схема работы (АВТО, без клавиш):
 --   1. Запускаете забег с нужным сидом.
---   2. Жмёте горячую клавишу (по умолчанию F9).
---   3. Мод ПОСЛЕДОВАТЕЛЬНО проходит все этажи командой "stage N":
+--   2. Мод ЖДЁТ 3 секунды (чтобы этаж сгенерировался), затем автоматически
+--      проходит ВСЕ этажи командой "stage N":
 --        stage 1 → дамп → stage 2 → дамп → ... → stage 12 → дамп
---      (каждый этаж генерируется заново С ТЕМ ЖЕ СИДОМ забега).
---   4. Все этажи собираются в ОДИН файл:
---        run_<seed>.json   { seed, timestamp, floors: [ {stage, curse, rooms...}, ... ] }
---   5. В конце мод выполняет команду "restart" (новый забег с тем же сидом).
---      Рестарт → снова жмёте клавишу → следующий файл перезаписывается.
+--   3. Все этажи собираются в ОДИН файл:
+--        run_<seed>.json   { seed, timestamp, floors: [...] }
+--   4. Мод делает "restart" — новый забег с тем же сидом.
+--      Рестарт → снова автоматический проход → файл перезаписывается.
+--
+--   ПРИМЕЧАНИЕ: сид при каждом restart один и тот же (тот, что вы задали
+--   в меню запуска). Чтобы дампить ДРУГОЙ сид — задайте его в меню и
+--   начните новый забег.
+--
+--   ВСЁ ПИШЕТСЯ В ЛОГ: atlas_log.txt — для диагностики, если что-то не так.
 --
 -- Установка: скопируйте папку в
 --   %USERPROFILE%\Documents\My Games\The Binding of Isaac Repentance+\mods\
 -- и включите мод в меню "Mods".
 --
--- Требование: в игре должен быть включён debug console:
---   documents/my games/the binding of isaac repentance+/options.ini
---   EnableDebugConsole=1
+-- Требование: debug console включён (options.ini EnableDebugConsole=1)
 -- =============================================================================
 
 local mod = RegisterMod("IsaacAtlasDumper", 1)
@@ -29,9 +32,9 @@ local mod = RegisterMod("IsaacAtlasDumper", 1)
 
 local DUMP_DIR_NAME = "atlas_dumps"
 local DUMP_PATH_OVERRIDE = nil                -- напр. "C:/atlas_dumps/"
-local HOTKEY = Keyboard.KEY_F9
 local MAX_STAGE = 12                          -- последний этаж (12 = Home)
 local FRAMES_BETWEEN_STAGES = 30              -- кадров ждать после stage N
+local START_DELAY_FRAMES = 180                -- 3 сек до старта (60 fps)
 local AUTO_RESTART = true                     -- "restart" в конце
 
 -- --- Состояние -----------------------------------------------------------------
@@ -41,9 +44,21 @@ local autoDumping = false
 local curSeed = ""
 local nextStage = 0
 local waitFrames = 0
+local startDelay = 0
 local allFloors = {}
 local writtenOnce = false
-local hotkeyWasDown = false
+
+-- --- Логирование ----------------------------------------------------------------
+
+local function log(msg)
+  pcall(function()
+    local f = io.open(getDumpPath() .. "atlas_log.txt", "a")
+    if f then
+      f:write(os.date("!%Y-%m-%dT%H:%M:%SZ") .. " " .. msg .. "\n")
+      f:close()
+    end
+  end)
+end
 
 -- --- Минимальный JSON-кодировщик (Lua 5.3) -------------------------------------
 
@@ -269,6 +284,7 @@ local function startAutoDump()
   pcall(function() curStage = game:GetLevel():GetStage() end)
   nextStage = curStage
   waitFrames = 0
+  log("startAutoDump: seed=" .. curSeed .. " startStage=" .. tostring(curStage))
 end
 
 local function collectFloor()
@@ -283,6 +299,7 @@ local function collectFloor()
 
   local data = dumpCurrentFloor(level)
   allFloors[#allFloors + 1] = data
+  log("collectFloor: stage=" .. tostring(stage) .. " rooms=" .. tostring(data.roomCount))
 end
 
 local function writeAllDumps()
@@ -294,23 +311,30 @@ local function writeAllDumps()
     timestamp = os.date("!%Y-%m-%dT%H:%M:%SZ"),
     floors = allFloors,
   }
-  writeFile("run_" .. curSeed:gsub("%s", "") .. ".json", jsonEncode(data))
+  local fname = "run_" .. curSeed:gsub("%s", "") .. ".json"
+  writeFile(fname, jsonEncode(data))
+  log("writeAllDumps: " .. fname .. " floors=" .. tostring(#allFloors))
+end
+
+-- Авто-запуск при старте забега
+function mod:onGameStart()
+  log("onGameStart triggered")
+  startDelay = START_DELAY_FRAMES
+  autoDumping = false
 end
 
 function mod:onUpdate()
-  if not autoDumping then
-    if HOTKEY then
-      local down = false
-      pcall(function() down = Input.IsKeyPressed(HOTKEY) end)
-      if down and not hotkeyWasDown then
-        hotkeyWasDown = true
-        startAutoDump()
-      elseif not down then
-        hotkeyWasDown = false
-      end
+  -- Задержка перед стартом дампа (после старта забега)
+  if startDelay > 0 then
+    startDelay = startDelay - 1
+    if startDelay == 0 then
+      log("startDelay expired, starting dump")
+      startAutoDump()
     end
     return
   end
+
+  if not autoDumping then return end
 
   -- Идёт авто-проход
   if waitFrames > 0 then
@@ -327,6 +351,7 @@ function mod:onUpdate()
     writeAllDumps()
     autoDumping = false
     if AUTO_RESTART then
+      log("AUTO_RESTART: executing restart")
       pcall(function() Isaac.ExecuteCommand("restart") end)
     end
     return
@@ -342,8 +367,10 @@ function mod:onUpdate()
     return
   end
 
+  log("ExecuteCommand: stage " .. nextStage)
   pcall(function() Isaac.ExecuteCommand("stage " .. nextStage) end)
   waitFrames = FRAMES_BETWEEN_STAGES
 end
 
+mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED, mod.onGameStart)
 mod:AddCallback(ModCallbacks.MC_POST_UPDATE, mod.onUpdate)

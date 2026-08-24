@@ -17,9 +17,10 @@ if (-not (Test-Path $ExePath)) {
 }
 Write-Host "Game: $ExePath" -ForegroundColor Green
 
-$RepPath = Join-Path $env:USERPROFILE "Documents\My Games\The Binding of Isaac Repentance+"
-$ModsDir = Join-Path $RepPath "mods"
-$DumpDir = Join-Path $RepPath "atlas_dumps"
+# --- Мод кладём РЯДОМ С ИГРОЙ (папка mods рядом с exe) --------------------------
+# Repentance+ загружает моды из <папка_игры>/mods, НЕ из Documents.
+$ModsDir = Join-Path $GameDir "mods"
+$DumpDir = Join-Path $ModsDir "atlas_dumps"
 
 Write-Host "Mods dir: $ModsDir" -ForegroundColor Cyan
 New-Item -ItemType Directory -Force -Path $ModsDir | Out-Null
@@ -36,6 +37,8 @@ Write-Host "Copying mod..." -ForegroundColor Green
 Copy-Item -Recurse -Force $SrcMod $DstMod
 Write-Host "Mod installed." -ForegroundColor Green
 
+# --- Debug console в options.ini (Documents/My Games) ----------------------------
+$RepPath = Join-Path $env:USERPROFILE "Documents\My Games\The Binding of Isaac Repentance+"
 $OptionsIni = Join-Path $RepPath "options.ini"
 $ConsoleEnabled = $false
 
@@ -69,7 +72,7 @@ if ($NoRun) {
     Write-Host "Dumps will be written to: $DumpDir"
 } else {
     Write-Host "Launching game..." -ForegroundColor Green
-    Write-Host "In run, press F9 - mod walks all floors and dumps run_<seed>.json"
+    Write-Host "Mod auto-dumps all floors on run start (no hotkey needed)."
     Write-Host "Dumps: $DumpDir"
     Start-Process -FilePath $ExePath -WorkingDirectory $GameDir
 }
