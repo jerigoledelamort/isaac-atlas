@@ -187,6 +187,117 @@
 
 ---
 
+## Decompiled Functions
+
+**Status:** 🟢 Confirmed
+
+85 декомпилированных функций генерации мира (37,772 строк C-кода).
+
+Индекс: [DECOMP_INDEX.md](../research/generation/DECOMP_INDEX.md)
+
+| Подсистема | Функций | Строк | Ключевые функции |
+|------------|---------|-------|------------------|
+| Item Pool | 5 | ~3000 | GetCollectible, GetTrinket, GetCard, ItemPoolLoad, ShopPrice |
+| Boss System | 3 | ~1625 | BossPoolSelect, BossRoomVariant, BossID |
+| Devil/Angel | 3 | ~1213 | DevilRoomDoor, InitDevilAngelRoom, CanSpawnDevilRoom |
+| Champion | 1 | 332 | ChampionColor (8 цветов) |
+| Curse | 1 | 126 | CurseSystem (6 проклятий) |
+| Greed Mode | 3 | ~1750 | GreedModeInit, wave spawning |
+| Special Rooms | 3 | ~3222 | SecretExit, AltPath, trapdoors |
+| Grid Entity | 2 | ~2240 | GridSpawnSys, DoorSpawn |
+| RNG Helpers | 15 | ~5000 | 15 различных RNG функций |
+| Room Selection | 4 | ~500 | QueryRoomTypeIndex, room collector, STB load, place_room |
+| Остальные | 45 | ~18K | Конфиги, вспомогательные |
+
+---
+
+## World Generation Analysis
+
+**Status:** 🟢 Confirmed
+
+Анализ 14 подсистем генерации мира.
+
+Документ: [SUBSYSTEM_ANALYSIS.md](../research/generation/SUBSYSTEM_ANALYSIS.md)
+
+### Per-subsystem RNG shifts
+
+| Подсистема | Shift >> | Shift << | Shift >> | Источник |
+|------------|----------|----------|----------|----------|
+| Standard | 3 | 23 | 25 | FUN_006EF890 |
+| Item Pool | 1 | 11 | 6 | FUN_00733610 |
+| Trinket | 3 | 3 | 25 | FUN_00733ca0 |
+| Curse | 5 | 7 | 3 | FUN_00744940 |
+| Room Query | 1 | 21 | 20 | FUN_0082c7d0 |
+
+### Room Database
+
+| Параметр | Значение |
+|----------|----------|
+| Источник | STB-файлы (распакованные из rooms.a) |
+| Комнат | 28,000+ |
+| Форматов | 12 room shapes |
+| Storage | JSON files in research/generation/room_database/ |
+| Match rate | 100% (5/5 test seeds) |
+
+### Entity Analysis
+
+| Параметр | Значение |
+|----------|----------|
+| Источник | entities2.xml |
+| Instances | 753,000+ |
+| Types | 867 |
+| Boss types | 320+ |
+| Grid types | 1000+ (type >= 1000) |
+
+---
+
+## Engine Modules
+
+**Status:** 🟢 Confirmed
+
+| Модуль | Файл | Назначение | Строк |
+|--------|------|------------|-------|
+| Seed Decoder | `engine/seed_decoder.py` | Декодер сидов (FUN_009EB6B0) | ~100 |
+| XorShiftRNG | `engine/rng/xorshift.py` | RNG (FUN_009EB880 + FUN_006EF890) | 235 |
+| MT19937 | `engine/rng/mt19937.py` | MT19937 fallback | ~80 |
+| RNG Helpers | `engine/rng/helpers.py` | Per-subsystem shifts, weighted_pick | ~120 |
+| Floorplan | `engine/floorplan/generator.py` | BFS-генерация плана этажа | 555 |
+| Room Selector | `engine/rooms/selector.py` | Выбор из 28K STB-комнат | 330 |
+| STB Parser | `engine/rooms/stb_parser.py` | Парсер STB-файлов | ~200 |
+| Population | `engine/population/spawner.py` | Спавн энтити + champions | ~270 |
+| Item Pool | `engine/items/pool.py` | GetCollectible | ~230 |
+| Trinket | `engine/items/trinket.py` | GetTrinket | ~115 |
+| Card | `engine/items/card.py` | GetCard | ~130 |
+| Boss Engine | `engine/bosses/selector.py` | BossRoomVariant | ~250 |
+| Devil/Angel | `engine/special/devil_angel.py` | CanSpawnDevilRoom + Init | ~180 |
+| Curse | `engine/special/curse.py` | CurseSystem | ~140 |
+| Greed | `engine/special/greed.py` | Wave config | ~110 |
+
+**Всего:** ~3050 строк Python кода в engine/
+
+---
+
+## Integration Test
+
+**Status:** 🟢 Confirmed
+
+8-step pipeline test: `tools/integration_test.py`
+
+| Step | Описание | Результат |
+|------|----------|-----------|
+| 1 | Floorplan generation | 14-16 комнат |
+| 2 | Room selection | 100% match (14/14) |
+| 3 | Content population | 126 entities (26 NPC + 30 boss + 70 grid) |
+| 4 | Curse system | Curse bitmask determined |
+| 5 | Boss selection | Variant selected (rare/ultra/DT) |
+| 6 | Devil/Angel room | Eligibility checked |
+| 7 | Item pool selection | Items for treasure/shop/secret |
+| 8 | Greed mode | Wave config per stage |
+
+5/5 test seeds pass: 0x12345678, 0xDEADBEEF, 0xABCDEF01, 0x42424242, 0xCAFEBABE
+
+---
+
 ## Notes
 
 | Примечание | Статус |
@@ -207,3 +318,4 @@
 | 2026 | Added Lua VM Functions, Lua API Entry Points, Lua API Mappings, Lua Registered Classes |
 | 2026 | Added Lua RNG Class, Lua ProjectileParams Class, Lua Registration Functions |
 | 2026 | Added Ghidra Scripts section (ExtractLuaAPI.java, ExtractLuaAPI_SSA.java) |
+| 24.08.2026 | Added Decompiled Functions (85 functions, 37,772 lines), World Generation Analysis (per-subsystem RNG shifts, room database, entity analysis), Engine Modules (15 modules, ~3050 lines), Integration Test (8 steps, 5/5 seeds) |

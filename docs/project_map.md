@@ -4,11 +4,11 @@
 
 | Поле | Значение |
 |------|----------|
-| Статус | 🟡 В заполнении |
+| Статус | 🟢 Заполнен |
 | Исследуемая версия | v1.9.7.17 |
 | Дата начала | 06.07.2026 |
-| Дата обновления | 06.07.2026 |
-| Исследователь | *не указан* |
+| Дата обновления | 24.08.2026 |
+| Исследователь | NLP-Core-Team |
 
 ---
 
@@ -360,23 +360,108 @@ FUN_00866960 регистрирует весь Lua API игры:
 
 ---
 
-### Подсистема: *название*
+### Подсистема: World Generation — Item Pool
 
-| Параметр | Значение |
-|----------|----------|
-| Адрес начала | 06.07.2026 |
-| Адрес окончания | 06.07.2026 |
-| Размер | 06.07.2026 |
-| Зависимости | 06.07.2026 |
-
-**Описание:**
-
-**Известные функции:**
+**Status:** 🟢 Confirmed
 
 | Функция | Адрес | Назначение | Статус |
 |---------|-------|------------|--------|
-| 06.07.2026 | | 06.07.2026 | 🟡 |
-| 06.07.2026 | | 06.07.2026 | 🟡 |
+| FUN_00733610 | 0x00733610 | GetCollectible (shifts >>1/<<11/>>6) | 🟢 |
+| FUN_00733ca0 | 0x00733ca0 | GetTrinket (shifts >>3/<<3/>>25) | 🟢 |
+| FUN_00734180 | 0x00734180 | GetCard (4 пула by CardType) | 🟢 |
+| FUN_00735a30 | 0x00735a30 | ItemPoolLoad (itempools.xml) | 🟢 |
+
+---
+
+### Подсистема: World Generation — Boss System
+
+**Status:** 🟢 Confirmed
+
+| Функция | Адрес | Назначение | Статус |
+|---------|-------|------------|--------|
+| FUN_00421bf0 | 0x00421bf0 | BossPoolSelect (bosspools.xml) | 🟢 |
+| FUN_00422830 | 0x00422830 | BossRoomVariant (rare/ultra/DT) | 🟢 |
+
+26 stage names mapped to IDs (basement=1 ... mortis=0x22).
+Rare boss 1/10, ultra boss 1/10, double trouble by stage, 10 max tries, Monstro fallback.
+
+---
+
+### Подсистема: World Generation — Devil/Angel
+
+**Status:** 🟢 Confirmed
+
+| Функция | Адрес | Назначение | Статус |
+|---------|-------|------------|--------|
+| FUN_00749830 | 0x00749830 | CanSpawnDevilRoom (stage 8+, 2+ doors) | 🟢 |
+| FUN_007499a0 | 0x007499a0 | InitializeDevilAngelRoom (10 tries, 1/20 upgrade) | 🟢 |
+
+---
+
+### Подсистема: World Generation — Curse System
+
+**Status:** 🟢 Confirmed
+
+| Функция | Адрес | Назначение | Статус |
+|---------|-------|------------|--------|
+| FUN_00744940 | 0x00744940 | CurseSystem (shifts >>5/<<7/>>3) | 🟢 |
+
+6 curses: Darkness(0x1), Labyrinth(0x2), Lost(0x4), Unknown(0x8), Maze(0x10), Blind(0x20).
+
+---
+
+### Подсистема: World Generation — Champion System
+
+**Status:** 🟢 Confirmed
+
+| Функция | Адрес | Назначение | Статус |
+|---------|-------|------------|--------|
+| FUN_00409120 | 0x00409120 | ChampionColor (8 цветов) | 🟢 |
+
+8 champion colors: red(hp×2), yellow(spd×1.5), green(poison), blue(dmg×2), white(ice), orange(explosive), pink(fast), black(fear).
+
+---
+
+### Подсистема: World Generation — Greed Mode
+
+**Status:** 🟢 Confirmed
+
+| Функция | Адрес | Назначение | Статус |
+|---------|-------|------------|--------|
+| FUN_00816910 | 0x00816910 | GreedWaveSpawn | 🟢 |
+
+Wave counts: stage 1=9, 2=7, 3=5, 4=4, 5+=3 normal; 8/8/7/6/8 boss.
+Repentance reduces boss waves by 1.
+
+---
+
+### Подсистема: World Generation — Room Selection
+
+**Status:** 🟢 Confirmed
+
+| Функция | Адрес | Назначение | Статус |
+|---------|-------|------------|--------|
+| FUN_0082c7d0 | 0x0082c7d0 | QueryRoomTypeIndex (shifts >>1/<<21/>>20) | 🟢 |
+| FUN_0082ce40 | 0x0082ce40 | Room collector (filter by type/shape/diff/doors) | 🟢 |
+| FUN_0082aa40 | 0x0082aa40 | STB loader | 🟢 |
+| FUN_00738ab0 | 0x00738ab0 | place_room | 🟢 |
+
+28K rooms loaded from STB files. 100% match rate across 5 test seeds.
+
+---
+
+### Подсистема: World Generation — Floorplan
+
+**Status:** 🟢 Confirmed
+
+| Функция | Адрес | Назначение | Статус |
+|---------|-------|------------|--------|
+| FUN_00739370 | 0x00739370 | LevelGenerator (BFS on 13×13 grid) | 🟢 |
+| FUN_009B04D0 | 0x009B04D0 | Generation loop | 🟢 |
+| FUN_009B0B00 | 0x009B0B00 | Neighbor candidates | 🟢 |
+| FUN_009B1220 | 0x009B1220 | Resize room | 🟢 |
+
+14-16 rooms per floor. Boss adjacent to start. Specials on dead-ends. UltraSecret isolated.
 
 ---
 
@@ -410,11 +495,38 @@ gdi32full
 isaac-ng.exe
 ```
 
-После передачи управления isaac-ng.exe выполнение доходит до кода приложения.
-
 ### Уровень 2: Игровой цикл
 
-*Требуется дополнительное исследование*
+**Status:** 🟢 Confirmed
+
+```
+isaac-ng.exe
+  ↓
+FUN_008604C0 (Lua VM init)
+  ↓
+FUN_00866960 (Lua API registration)
+  ↓
+FUN_009EB7F0 (Seed:SetStartSeed)
+  ↓
+FUN_009EB880 (RNG init)
+  ↓
+FUN_006EF890 (RNG step → StartSeed)
+  ↓
+World Generation:
+  ├── FUN_00739370 (Floorplan generator)
+  ├── FUN_0082c7d0 (Room selection)
+  ├── FUN_00738ab0 (Place room)
+  ├── FUN_00733610 (Item pool: GetCollectible)
+  ├── FUN_00733ca0 (Trinket: GetTrinket)
+  ├── FUN_00734180 (Card: GetCard)
+  ├── FUN_00421bf0 (Boss pool select)
+  ├── FUN_00422830 (Boss room variant)
+  ├── FUN_00744940 (Curse system)
+  ├── FUN_00749830 (CanSpawnDevilRoom)
+  ├── FUN_007499a0 (InitDevilAngelRoom)
+  ├── FUN_00409120 (ChampionColor)
+  └── FUN_00816910 (Greed wave spawn)
+```
 
 ---
 
@@ -462,4 +574,4 @@ isaac-ng.exe
 | Дата | Автор | Изменения |
 |------|-------|-----------|
 | 06.07.2026 | NLP-Core-Team | Обновлён Binary Passport: версия v1.9.7.17, хеши, полные PE-заголовки, размер файла, секции |
-| 2026 | 06.07.2026 | |
+| 24.08.2026 | NLP-Core-Team | Добавлены подсистемы генерации мира: Item Pool, Boss, Devil/Angel, Curse, Champion, Greed, Room Selection, Floorplan. Call graph уровня 2 (игровой цикл). 85 декомпилированных функций. |

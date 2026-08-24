@@ -8,19 +8,29 @@
 
 ```
 research/
-├── binary-passport.md     # PE-заголовки, хеши, метаданные isaac-ng.exe
-├── hashes.md              # Криптографические хеши файлов игры
-├── version.md             # Версия игры (v1.9.7.17)
-│   ├── rng/                   # Исследование RNG
-│   ├── rng-architecture.md    # Архитектура RNG: XORSHIFT, функции, pipeline
-│   └── seed-decoding.md       # Спецификация декодера сидов (FUN_009EB6B0)
-├── ghidra/                # Проект Ghidra
-│   ├── IsaacAtlas_RE.gpr  # Файл проекта
-│   └── Decomp/            # Декомпилированные функции
-│       └── 009eb6b0.c     # Исходник FUN_009EB6B0 (seed decoder)
-└── original/              # Оригинальные файлы игры
-    ├── game/              # isaac-ng.exe, DLL
-    └── resources/         # packed-архивы (.a), Lua-скрипты
+├── binary-passport.md           # PE-заголовки, хеши, метаданные isaac-ng.exe
+├── hashes.md                    # Криптографические хеши файлов игры
+├── version.md                   # Версия игры (v1.9.7.17)
+├── rng/                         # Исследование RNG
+│   ├── rng-architecture.md      # Архитектура RNG: XORSHIFT, функции, pipeline
+│   └── seed-decoding.md         # Спецификация декодера сидов (FUN_009EB6B0)
+├── generation/                  # RE генерации мира
+│   ├── SUBSYSTEM_ANALYSIS.md    # Анализ 14 подсистем из 85 декомпилированных функций
+│   ├── DECOMP_INDEX.md          # Индекс 85 декомпилированных функций (37,772 строк)
+│   ├── world-generation.md      # Документ-каркас генерации мира
+│   ├── door_analysis.json       # Анализ дверей 28K комнат (12 форм)
+│   ├── entity_analysis.json     # Анализ 753K энтити, 867 типов
+│   ├── decomp_*.c               # 85 декомпилированных функций
+│   ├── room_database/           # 28K комнат в JSON для выбора
+│   ├── stb_files/               # Оригинальные STB-файлы
+│   └── entities2.xml            # Конфигурация энтити
+├── ghidra/                      # Проект Ghidra
+│   ├── IsaacAtlas_RE.gpr        # Файл проекта
+│   └── Decomp/                  # Декомпилированные функции
+│       └── 009eb6b0.c           # Исходник FUN_009EB6B0 (seed decoder)
+└── original/                    # Оригинальные файлы игры
+    ├── game/                    # isaac-ng.exe, DLL
+    └── resources/               # packed-архивы (.a), Lua-скрипты
 ```
 
 ## Документация RNG
@@ -28,8 +38,19 @@ research/
 | Файл | Описание | Статус |
 |------|----------|--------|
 | `rng/seed-decoding.md` | Декодер строкового сида (FUN_009EB6B0) | ✅ Подтверждено |
-| `rng/architecture.md` | Архитектура RNG: инициализация (FUN_009EB880), шаг (FUN_006EF890) | ✅ Подтверждено (частично) |
-| — | Источник StartSeed при New Run | 🔴 НЕ НАЙДЕН |
+| `rng/rng-architecture.md` | Архитектура RNG: init (FUN_009EB880), step (FUN_006EF890) | ✅ Подтверждено |
+| — | Источник StartSeed при New Run | ✅ НАЙДЕН (23.08.2026) |
+| — | Per-subsystem RNG shifts | ✅ Подтверждено (24.08.2026) |
+
+## Документация генерации мира
+
+| Файл | Описание | Статус |
+|------|----------|--------|
+| `generation/SUBSYSTEM_ANALYSIS.md` | Анализ 14 подсистем генерации | ✅ Завершён |
+| `generation/DECOMP_INDEX.md` | Индекс 85 декомпилированных функций | ✅ Завершён |
+| `generation/world-generation.md` | Каркас генерации мира | ✅ Завершён |
+| `generation/door_analysis.json` | Двери 28K комнат, 12 форм | ✅ Завершён |
+| `generation/entity_analysis.json` | 753K энтити, 867 типов | ✅ Завершён |
 
 ## Статусы гипотез
 
@@ -44,6 +65,8 @@ research/
 - [Binary Passport](binary-passport.md) — полные PE-заголовки и метаданные
 - [Хеши файлов](hashes.md) — SHA-256, MD5, размеры
 - [Версия игры](version.md) — v1.9.7.17
-- [Журнал исследований](../docs/research_log.md) — 80 записей
+- [Журнал исследований](../docs/research_log.md) — 80+ записей
 - [Карта бинарника](../docs/project_map.md) — функции, строки, подсистемы
+- [Анализ подсистем](generation/SUBSYSTEM_ANALYSIS.md) — 14 подсистем генерации
+- [Индекс декомпиляции](generation/DECOMP_INDEX.md) — 85 функций, 37,772 строк
 - [Правила проекта](../RULES.md) — обязательны к соблюдению

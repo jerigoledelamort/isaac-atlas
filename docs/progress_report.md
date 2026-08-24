@@ -520,17 +520,68 @@ DAT_00c71678 является **глобальным указателем на �
 4. **FUN_009e9430** копирует менеджер RNG → Game+0x1BB84 (перезаписывая значения по умолчанию)
 5. **FUN_006ef890** делает XORSHIFT step на Game+0x1BB84 → результат = StartSeed
 
-**Ключевые исправления:**
-- shift_b = 23 (0x17), а не 17 — путаница hex/dec
-- Магическая константа 0xAA17414F — значение по умолчанию, перезаписывается при копировании
-- Game+0x1BB84 — глобальная RNG (72 обращения в коде)
-- Game_manager+0x4B13C — менеджер RNG (источник для копирования)
+### Массовая декомпиляция генерации мира (24.08.2026)
+
+**Статус:** 🟢 Confirmed
+
+Систематический поиск функций через error/warning string xrefs в Ghidra.
+Декомпилировано **85 функций** (37,772 строк C-кода) всех подсистем генерации мира:
+
+| Подсистема | Функций | Строк | Ключевое |
+|------------|---------|-------|----------|
+| Item Pool | 5 | ~3000 | GetCollectible, GetTrinket, GetCard, ItemPoolLoad, ShopPrice |
+| Boss System | 3 | ~1625 | BossPoolSelect, BossRoomVariant, BossID |
+| Devil/Angel | 3 | ~1213 | DevilRoomDoor, InitDevilAngelRoom, CanSpawnDevilRoom |
+| Champion | 1 | 332 | ChampionColor (8 цветов) |
+| Curse | 1 | 126 | CurseSystem (6 проклятий) |
+| Greed Mode | 3 | ~1750 | GreedModeInit, wave spawning |
+| Special Rooms | 3 | ~3222 | SecretExit, AltPath, trapdoors |
+| Grid Entity | 2 | ~2240 | GridSpawnSys, DoorSpawn |
+| RNG Helpers | 15 | ~5000 | 15 различных RNG функций |
+| Room Selection | 4 | ~500 | QueryRoomTypeIndex, room collector, STB load, place_room |
+| Level Init | 2 | ~500 | level init, stage transition |
+| Остальные | 43 | ~18K | Конфиги, вспомогательные |
+
+Индекс: [DECOMP_INDEX.md](../research/generation/DECOMP_INDEX.md)
+Анализ: [SUBSYSTEM_ANALYSIS.md](../research/generation/SUBSYSTEM_ANALYSIS.md)
+
+### Ключевое открытие: Per-subsystem RNG shifts
+
+**Статус:** 🟢 Confirmed
+
+Каждая подсистема использует **разные** xorshift параметры:
+
+| Подсистема | Shift >> | Shift << | Shift >> |
+|------------|----------|----------|----------|
+| Standard | 3 | 23 | 25 |
+| Item Pool | 1 | 11 | 6 |
+| Trinket | 3 | 3 | 25 |
+| Curse | 5 | 7 | 3 |
+| Room Query | 1 | 21 | 20 |
+
+### Реализация Engine (24.08.2026)
+
+**Статус:** 🟢 Confirmed
+
+Все подсистемы реализованы в Python и интегрированы:
+
+| Модуль | Функция | Статус |
+|--------|---------|--------|
+| `engine/rng/` | XorShiftRNG + MT19937 + helpers | ✅ |
+| `engine/floorplan/` | BFS-генерация (14-16 комнат) | ✅ |
+| `engine/rooms/` | Выбор из 28K STB-комнат (100% match) | ✅ |
+| `engine/population/` | Спавн энтити + 8 champion цветов | ✅ |
+| `engine/items/` | ItemPool + Trinket + Card | ✅ |
+| `engine/bosses/` | BossPool + BossRoomVariant | ✅ |
+| `engine/special/` | DevilAngel + Curse + Greed | ✅ |
+
+Integration test: 8-step pipeline, 5/5 seeds pass, 126+ entities per floor.
 
 ### Следующие задачи
 
-- [ ] Воспроизведение RNG в изоляции (engine/rng/)
-- [ ] Верификация совпадения с игрой
-- [ ] Исследование генерации мира (этажи, комнаты, предметы)
+- [ ] Динамическая верификация output engine vs реальная игра
+- [ ] Сериализация состояния мира
+- [ ] Atlas CLI: генерация этажа
 - [ ] ExtractLuaAPI v2 (автоматизация через Reference API)
 
 ---
@@ -543,4 +594,5 @@ DAT_00c71678 является **глобальным указателем на �
 | 06.07.2026 | Добавлены результаты сессии: FUN_009EB7F0 (Lua SetStartSeed), FUN_009EB880 (shift params 3/17/25, FUN_006EEF60 fallback), FUN_0040CF50 (string copy SSO), FUN_00917A50 (profile restore), StartSeed Source classification (6 callers) |
 | 06.07.2026 | Добавлены результаты сессии: FUN_009EB5B0 (uint32→String), FUN_009EB880 zero crash behavior, DAT_00C71678 Game pointer, FUN_00952410/FUN_00959720 Game creation, FUN_009E9320 rejected, x32dbg BP results, current chain understanding |
 | 23.08.2026 | **StartSeed chain FULLY RESOLVED.** FUN_009e9290 (default init), FUN_009e9430 (RNG copy), FUN_006eef20 (MT19937 init), Game+0x1BB84 confirmed as global RNG, Game_manager+0x4B13C as manager RNG, shift params corrected (3/23/25), full RNG structure (0x5C bytes) |
+| 24.08.2026 | **Mass decompilation: 85 functions (37,772 lines).** All world generation subsystems decompiled. Per-subsystem RNG shifts discovered. 14 subsystems analyzed in SUBSYSTEM_ANALYSIS.md. Full engine implementation: 9 new modules, 8-step integration test, 5/5 seeds pass. |
 | 2026 | Initial report |
