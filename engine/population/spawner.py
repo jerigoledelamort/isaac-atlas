@@ -1,8 +1,7 @@
 """Content population — spawn entities from selected room data.
 
-Reconstructed from decompiled place_room (FUN_00738ab0) and entity
-spawning code. When a room is loaded, the game iterates through spawn
-points in the room data and creates entities at the specified positions.
+Reconstructed from decompiled place_room (FUN_00738ab0), entity
+spawning code, and ChampionColor (FUN_00409120).
 
 Key findings from decompilation:
 - Room spawn data at room_data + 0x40 (pointer), +0x44 (count)
@@ -11,6 +10,8 @@ Key findings from decompilation:
 - Entity types >= 1000 are grid entities (rocks, spikes, etc.)
 - Entity types 3000+ are decorative grid entities
 - Champion enemies are randomly assigned based on difficulty
+- Champion assignment uses FUN_00409120 (ChampionColor)
+- Champion color index determines stat modifications
 - Some entities have weighted selection (multiple entities at same position)
 """
 
@@ -21,6 +22,7 @@ from typing import Optional
 
 from engine.rooms.stb_parser import Room, Entity, SpawnPoint
 from engine.rng import XorShiftRNG
+from engine.rng.helpers import normalize, xorshift_step
 
 
 @dataclass
@@ -34,6 +36,7 @@ class SpawnedEntity:
     y: int
     is_grid: bool = False
     is_champion: bool = False
+    champion_color: int = 0  # Champion color index (0=none, 1=red, 2=yellow, etc.)
     is_boss: bool = False
 
 
@@ -85,6 +88,23 @@ BOSS_TYPES = {
     303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315,
     316, 317, 318, 319, 320,
 }
+
+# Champion color indices (from FUN_00409120 ChampionColor)
+CHAMPION_COLORS = {
+    0: {"name": "none",       "hp_mult": 1.0, "speed_mult": 1.0, "dmg_mult": 1.0},
+    1: {"name": "red",        "hp_mult": 2.0, "speed_mult": 1.0, "dmg_mult": 1.0},  # More HP
+    2: {"name": "yellow",     "hp_mult": 1.0, "speed_mult": 1.5, "dmg_mult": 1.0},  # Faster
+    3: {"name": "green",      "hp_mult": 1.0, "speed_mult": 1.0, "dmg_mult": 1.0},  # Poison trail
+    4: {"name": "blue",       "hp_mult": 0.8, "speed_mult": 1.0, "dmg_mult": 2.0},  # More damage
+    5: {"name": "white",      "hp_mult": 1.5, "speed_mult": 1.2, "dmg_mult": 1.0},  # Ice
+    6: {"name": "orange",     "hp_mult": 1.0, "speed_mult": 1.0, "dmg_mult": 1.0},  # Explosive
+    7: {"name": "pink",       "hp_mult": 0.5, "speed_mult": 2.0, "dmg_mult": 1.0},  # Fast/low HP
+    8: {"name": "black",      "hp_mult": 1.0, "speed_mult": 1.0, "dmg_mult": 1.0},  # Fear
+}
+
+# Champion chance per difficulty (from decompilation + analysis)
+# Easy (0): no champions, Medium (1): ~5%, Hard (2): ~10%, Greed (3): ~3%
+CHAMPION_CHANCE_PER_DIFFICULTY = {0: 0.0, 1: 0.05, 2: 0.10, 3: 0.03}
 
 # Grid entity type ranges
 GRID_ENTITY_MIN = 1000
@@ -183,25 +203,30 @@ class ContentPopulator:
     def _assign_champions(self, room: PopulatedRoom, difficulty: int):
         """Assign champion status to NPCs based on difficulty.
 
-        From game logic: champion chance depends on difficulty.
-        Easy (0): no champions
-        Medium (1): ~5% champion chance
-        Hard (2): ~10% champion chance
-        """
-        if difficulty <= 0:
-            return
+        From decompiled FUN_00409120 (ChampionColor):
+        1. Check if entity can be champion (not boss, not grid)
+        2. Roll champion chance based on difficulty
+        3. If champion, select color index (1-8) using RNG
+        4. Apply stat modifications based on color
 
-        # Champion chance per difficulty
-        champion_chance = {1: 0.05, 2: 0.10}.get(difficulty, 0.0)
+        Champion chances per difficulty:
+            Easy (0): 0%, Medium (1): 5%, Hard (2): 10%, Greed (3): 3%
+        """
+        champion_chance = CHAMPION_CHANCE_PER_DIFFICULTY.get(difficulty, 0.0)
         if champion_chance <= 0:
             return
 
         for entity in room.entities:
             if entity.is_boss or entity.is_grid:
                 continue
-            r = self.rng.step() / 0xFFFFFFFF
+
+            # Roll for champion
+            r = normalize(self.rng.step())
             if r < champion_chance:
                 entity.is_champion = True
+                # Select champion color (1-8)
+                color_idx = (self.rng.step() % 8) + 1
+                entity.champion_color = color_idx
 
 
 def populate_room(
@@ -243,6 +268,17 @@ def summarize_populated(room: PopulatedRoom) -> str:
             boss = " [BOSS]" if ents[0].is_boss else ""
             champ_str = f" ({champ} champion)" if champ else ""
             lines.append(f"  Type {etype:4d}: {len(ents)} entities{boss}{champ_str}")
+
+            # Show champion color details
+            if champ:
+                colors = {}
+                for e in ents:
+                    if e.is_champion and e.champion_color > 0:
+                        name = CHAMPION_COLORS.get(e.champion_color, {}).get("name", "?")
+                        colors[name] = colors.get(name, 0) + 1
+                if colors:
+                    details = ", ".join(f"{c}x{n}" for c, n in sorted(colors.items()))
+                    lines.append(f"           champion colors: {details}")
 
     if room.grid_entities:
         lines.append("\nGrid entities:")

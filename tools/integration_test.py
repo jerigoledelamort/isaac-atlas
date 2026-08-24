@@ -1,10 +1,14 @@
-"""Integration test: seed → floorplan → rooms → entities.
+"""Integration test: seed → floorplan → rooms → entities → items/bosses/curses.
 
 Tests the full world generation pipeline:
 1. Generate floorplan from seed
 2. Select room layout for each floorplan room
-3. Populate each room with entities
-4. Verify output matches expected structure
+3. Populate each room with entities (with champion assignment)
+4. Select boss for boss room (using BossEngine)
+5. Determine curse for the floor (using CurseEngine)
+6. Check devil/angel room eligibility (using DevilAngelEngine)
+7. Select items for treasure/shop rooms (using ItemPoolEngine)
+8. Verify output matches expected structure
 """
 import sys
 from pathlib import Path
@@ -14,6 +18,9 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from engine.floorplan import generate_floorplan, render_floorplan, RoomType
 from engine.rooms import RoomSelector
 from engine.population import populate_room, summarize_populated
+from engine.items import ItemPoolEngine, create_default_pools, TrinketEngine, CardEngine, ItemPoolType
+from engine.bosses import BossEngine, create_default_boss_pools
+from engine.special import DevilAngelEngine, DevilAngelState, CurseEngine, GreedEngine
 
 
 def test_full_pipeline(seed: int, stage_id: int = 1):
@@ -104,6 +111,99 @@ def test_full_pipeline(seed: int, stage_id: int = 1):
     print(f"  Total Boss: {total_bosses}")
     print(f"  Total Grid: {total_grid}")
     print(f"  Total Ent:  {total_npcs + total_bosses + total_grid}")
+
+    # Step 4: Curse system
+    print("\n--- Step 4: Curse System ---")
+    curse_engine = CurseEngine()
+    curse_engine.set_labyrinth_achievement(True)
+    curse = curse_engine.init_curses(level_seed=seed, stage=stage_id)
+    curse_name = curse_engine.get_curse_name(curse)
+    print(f"  Curse: {curse_name} (bitmask=0x{curse:X})")
+    if curse_engine.state.is_labyrinth:
+        print(f"  Labyrinth active: room count doubled")
+
+    # Step 5: Boss selection
+    print("\n--- Step 5: Boss Selection ---")
+    boss_engine = BossEngine(create_default_boss_pools())
+    boss_engine.set_achievements({6, 10, 0x89})
+    boss_seed = (seed ^ 0xB055) & 0xFFFFFFFF
+    boss_variant = boss_engine.select_boss(
+        seed=boss_seed, stage=stage_id, stage_type=0, boss_pool_id=stage_id
+    )
+    dt_str = " (DOUBLE TROUBLE)" if boss_variant < 0 else ""
+    print(f"  Boss variant: {abs(boss_variant)}{dt_str}")
+
+    # Step 6: Devil/Angel room check
+    print("\n--- Step 6: Devil/Angel Room ---")
+    devil_engine = DevilAngelEngine(DevilAngelState(
+        devil_chance=0.5,
+        has_boss_rush_unlock=True,
+    ))
+    # Count boss room doors (bitmask popcount)
+    boss_room = next((r for r in plan.rooms if r.room_type == RoomType.BOSS), None)
+    boss_doors = bin(boss_room.doors).count("1") if boss_room else 0
+    can_devil = devil_engine.can_spawn_devil_room(
+        stage=stage_id, stage_type=0, alt_path=0, boss_door_count=boss_doors
+    )
+    print(f"  Boss room doors: {boss_doors}")
+    print(f"  Can spawn devil room: {can_devil}")
+    if can_devil:
+        deal_result = devil_engine.initialize_devil_angel_room(
+            seed=(seed ^ 0xDEA1) & 0xFFFFFFFF, stage=stage_id, stage_type=0
+        )
+        if deal_result['is_devil']:
+            deal_type = "Devil"
+        elif deal_result['is_angel']:
+            deal_type = "Angel"
+        elif deal_result['is_boss_rush']:
+            deal_type = "BossRush"
+        else:
+            deal_type = "Unknown"
+        upgraded = " (UPGRADED)" if deal_result['is_upgraded'] else ""
+        print(f"  Deal room: {deal_type}{upgraded}")
+
+    # Step 7: Item selection for special rooms
+    print("\n--- Step 7: Item Pool Selection ---")
+    item_engine = ItemPoolEngine(create_default_pools())
+    trinket_engine = TrinketEngine()
+    trinket_engine._init_default_pool()
+    card_engine = CardEngine()
+    card_engine._init_default_cards()
+
+    for grid_room in plan.rooms:
+        rt = grid_room.room_type
+        room_seed = (seed ^ (grid_room.grid_index * 0x1FEA7)) & 0xFFFFFFFF
+        if rt == RoomType.TREASURE:
+            item = item_engine.get_collectible(seed=room_seed, pool_type=int(ItemPoolType.TREASURE), stage=stage_id)
+            print(f"  Treasure room: collectible {item}")
+        elif rt == RoomType.SHOP:
+            item = item_engine.get_collectible(seed=room_seed, pool_type=int(ItemPoolType.SHOP), stage=stage_id)
+            print(f"  Shop room: collectible {item}")
+        elif rt == RoomType.DEVIL and can_devil:
+            item = item_engine.get_collectible(seed=room_seed, pool_type=int(ItemPoolType.DEVIL), stage=stage_id)
+            print(f"  Devil room: collectible {item}")
+        elif rt == RoomType.ANGEL and can_devil:
+            item = item_engine.get_collectible(seed=room_seed, pool_type=int(ItemPoolType.ANGEL), stage=stage_id)
+            print(f"  Angel room: collectible {item}")
+        elif rt == RoomType.SECRET:
+            trinket = trinket_engine.get_trinket(seed=room_seed, is_repentance=True)
+            golden = " (GOLDEN)" if trinket & 0x8000 else ""
+            print(f"  Secret room: trinket {trinket & 0x7FFF}{golden}")
+        elif rt == RoomType.LIBRARY:
+            card = card_engine.get_card(seed=room_seed)
+            print(f"  Library room: card {card}")
+
+    # Step 8: Greed mode (if applicable)
+    if stage_id >= 1:
+        print("\n--- Step 8: Greed Mode Config ---")
+        greed_engine = GreedEngine(is_repentance=True)
+        waves = greed_engine.get_all_waves(stage_id)
+        normal_waves = [w for w in waves if not w.is_boss_wave]
+        boss_waves = [w for w in waves if w.is_boss_wave]
+        print(f"  Stage {stage_id}: {len(normal_waves)} normal + {len(boss_waves)} boss waves")
+        for w in waves:
+            wtype = "BOSS" if w.is_boss_wave else "normal"
+            print(f"    Wave {w.wave_number}: {wtype}, entities={w.entity_count}")
 
     return plan, room_layouts
 
