@@ -190,7 +190,25 @@ can_spawn = devil_engine.can_spawn_devil_room(stage=8, ...)
 **Isaac Atlas Dumper** (`mods/isaac-atlas-dumper/`). Мод выгружает данные
 генерации мира (все этажи забега) в JSON при игре с конкретным сидом.
 
-### Установка
+### Запуск одной командой
+
+В проекте есть готовые скрипты, которые всё делают автоматически:
+устанавливают мод, включают debug console и запускают игру из
+`research/original/game/`:
+
+```bash
+# PowerShell (рекомендуется)
+.\run_dumper.ps1
+
+# или двойной клик по bat-файлу
+run_dumper.bat
+```
+
+Флаги:
+- `.\run_dumper.ps1 -NoRun` — только установить мод (не запускать игру)
+- `.\run_dumper.ps1 -GameDir "путь"` — указать другую папку игры
+
+### Установка вручную
 
 1. Скопируйте `mods/isaac-atlas-dumper/` в
    `%USERPROFILE%\Documents\My Games\The Binding of Isaac Repentance+\mods\`
