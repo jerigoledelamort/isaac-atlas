@@ -1,14 +1,12 @@
-"""Сравнение вывода движка Isaac Atlas с игровыми дампами мода Isaac Atlas Dumper.
+"""Сравнение вывода движка Isaac Atlas с игровым дампом мода Isaac Atlas Dumper v2.
 
 Использование:
     python tools/compare_with_dump.py --dumps <папка_с_дампами> --seed "BMR9 KSHY" [--stage 1]
 
-Дампы создаёт Lua-мод mods/isaac-atlas-dumper при игре с указанным сидом.
-Мод пишет JSON-файлы в папку atlas_dumps рядом с документами игры:
-  floor_<seed>_s<stage>.json   — обзор этажа (все комнаты + пулы)
-  room_<seed>_s<stage>_<idx>.json — детали комнаты (энтити, грид, предметы)
+Мод (v2) пишет ОДИН файл на забег:
+  run_<seed>.json   { seed, timestamp, floors: [ {stage, stageType, curse, rooms: [...], ...}, ... ] }
 
-Инструмент прогоняет движок для того же сида и сравнивает:
+Инструмент прогоняет движок для того же сида и сравнивает по каждому этажу:
   • набор комнат (grid index) и их типы
   • door bitmasks
   • варианты комнат (по нашему seed-деривации и по spawnSeed из дампа)
@@ -48,22 +46,19 @@ POOL_FOR_ROOM_TYPE = {
 }
 
 
-def load_dumps(dump_dir: Path, seed_tag: str) -> tuple[dict, dict]:
-    floors: dict[int, dict] = {}
-    rooms: dict[int, list[dict]] = {}
-    for p in sorted(dump_dir.glob(f"floor_{seed_tag}_s*.json")):
-        try:
-            data = json.loads(p.read_text(encoding="utf-8"))
-            floors[data["stage"]] = data
-        except Exception as e:  # noqa: BLE001
-            print(f"  [warn] floor dump: {p.name}: {e}")
-    for p in sorted(dump_dir.glob(f"room_{seed_tag}_s*.json")):
-        try:
-            data = json.loads(p.read_text(encoding="utf-8"))
-            rooms.setdefault(data["stage"], []).append(data)
-        except Exception as e:  # noqa: BLE001
-            print(f"  [warn] room dump: {p.name}: {e}")
-    return floors, rooms
+def load_run_dump(dump_dir: Path, seed_tag: str) -> dict | None:
+    """Загрузить run_<seed>.json (формат мода v2)."""
+    candidates = [
+        dump_dir / f"run_{seed_tag}.json",
+        dump_dir / f"run_{seed_tag.replace(' ', '')}.json",
+    ]
+    for p in candidates:
+        if p.exists():
+            try:
+                return json.loads(p.read_text(encoding="utf-8"))
+            except Exception as e:  # noqa: BLE001
+                print(f"  [warn] {p.name}: {e}")
+    return None
 
 
 def engine_room_variant(seed_uint, stage, grid_index, room_type, shape, selector):
@@ -80,7 +75,7 @@ def variant_by_seed(seed, stage, room_type, shape, selector):
 
 
 def compare_floor(seed_uint, stage, dump_floor, selector, boss_engine,
-                  item_engine, trinket_engine, card_engine, room_dumps):
+                  item_engine, trinket_engine, card_engine):
     print(f"\n{'='*70}\nЭтаж {stage}\n{'='*70}")
 
     plan = generate_floorplan(seed=seed_uint, stage_id=stage)
@@ -129,7 +124,7 @@ def compare_floor(seed_uint, stage, dump_floor, selector, boss_engine,
     for i, ev, dv in mism_v[:10]:
         print(f"  комната {i}: engine={ev} game={dv}")
 
-    # --- Варианты (по spawnSeed из дампа, если доступен) ---
+    # --- Варианты (по spawnSeed из дампа) ---
     seeds_available = [i for i in common
                        if dump_by_idx[i].get("spawnSeed") is not None
                        or dump_by_idx[i].get("roomSeed") is not None]
@@ -167,21 +162,19 @@ def compare_floor(seed_uint, stage, dump_floor, selector, boss_engine,
     else:
         print("Босс: boss room не найден в дампе")
 
-    # --- Предметы / тринкеты / карты ---
+    # --- Предметы / тринкеты / карты (из currentRoomEntities текущей комнаты этажа) ---
+    pickups = []
+    for e in dump_floor.get("currentRoomEntities", []):
+        if e.get("type") == ENTITY_PICKUP:
+            pickups.append((e.get("variant"), e.get("subtype")))
+    collectibles = sorted({s for v, s in pickups if v == PICKUP_COLLECTIBLE and s is not None})
+    trinkets = sorted({s for v, s in pickups if v == PICKUP_TRINKET and s is not None})
+    cards = sorted({s for v, s in pickups if v == PICKUP_TAROT and s is not None})
+
+    # Пробуем сравнить по комнатам этажа (в v2 нет per-room dump, только текущая комната)
     for i in common:
         rt = dump_by_idx[i].get("roomType")
         room_seed = (seed_uint ^ (i * 0x01010101)) & 0xFFFFFFFF
-        pickups = []
-        for rd in room_dumps:
-            if rd.get("roomIdx") != i:
-                continue
-            for e in rd.get("entities", []):
-                if e.get("type") == ENTITY_PICKUP:
-                    pickups.append((e.get("variant"), e.get("subtype")))
-        collectibles = sorted({s for v, s in pickups if v == PICKUP_COLLECTIBLE and s is not None})
-        trinkets = sorted({s for v, s in pickups if v == PICKUP_TRINKET and s is not None})
-        cards = sorted({s for v, s in pickups if v == PICKUP_TAROT and s is not None})
-
         if rt in POOL_FOR_ROOM_TYPE:
             pool_type = POOL_FOR_ROOM_TYPE[rt]
             e_item = item_engine.get_collectible(seed=room_seed, pool_type=int(pool_type), stage=stage)
@@ -214,10 +207,17 @@ def main():
     seed_uint = decode_seed(args.seed)
     print(f"Сид: {args.seed} -> 0x{seed_uint:08X} ({seed_uint})")
 
-    floors, room_dumps = load_dumps(dump_dir, args.seed.replace(" ", ""))
-    if not floors:
-        print("Дампы этажей не найдены. Проверьте, что мод запускался с этим сидом.")
+    run = load_run_dump(dump_dir, args.seed)
+    if not run:
+        print("Дамп run_<seed>.json не найден. Проверьте, что мод v2 запускался с этим сидом.")
         sys.exit(1)
+
+    floors = {f.get("stage"): f for f in run.get("floors", [])}
+    if not floors:
+        print("В дампе нет этажей (floors пуст).")
+        sys.exit(1)
+
+    print(f"Этажей в дампе: {sorted(floors.keys())}")
 
     selector = RoomSelector(Path("research/generation/room_database"))
     boss_engine = BossEngine(create_default_boss_pools())
@@ -236,7 +236,7 @@ def main():
             continue
         summary.append(compare_floor(
             seed_uint, stage, floors[stage], selector, boss_engine,
-            item_engine, trinket_engine, card_engine, room_dumps.get(stage, []),
+            item_engine, trinket_engine, card_engine,
         ))
 
     print("\n=== Сводка ===")
