@@ -2,16 +2,16 @@
 
 Generates level layouts matching TBoI: Repentance+ LevelGenerator algorithm.
 """
-from engine.floorplan.generator import (
+from engine.floorplan.generator_v2 import (
     Floorplan, FloorplanGenerator, GridRoom,
-    RoomType, RoomShape, DoorSlot,
+    RoomType, RoomShape,
     generate_floorplan, render_floorplan,
-    grid_index, GRID_STRIDE,
+    GRID_STRIDE,
 )
 
 __all__ = [
     "Floorplan", "FloorplanGenerator", "GridRoom",
-    "RoomType", "RoomShape", "DoorSlot",
+    "RoomType", "RoomShape",
     "generate_floorplan", "render_floorplan",
-    "grid_index", "GRID_STRIDE",
+    "GRID_STRIDE",
 ]

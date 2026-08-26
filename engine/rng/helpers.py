@@ -131,6 +131,34 @@ def xorshift_step(seed: int, shift_a: int, shift_b: int, shift_c: int) -> int:
     return x & _U32
 
 
+def stage_seed(start_seed: int, stage: int) -> int:
+    """Derive the stage seed for ``stage`` from the run's StartSeed.
+
+    Matches the game's ``Seeds:GetStageSeed(stage)``
+    (``FUN_00738280``): stage seeds are the warmed-up buffer of the
+    global RNG (``Game+0x1BB84``), which ``FUN_009eb880`` fills with
+    ``buffer[i] = xorshift^(i+1)(seed)`` using standard shifts
+    (3, 23, 25).  Therefore::
+
+        stage_seed(start_seed, stage) == xorshift^(stage+1)(start_seed)
+
+    Confirmed 25.08.2026 against a live 14-entry dump for seed
+    ``X7RP F2GK`` (StartSeed = 0x90B1AD1D): all 14 entries match.
+
+    Args:
+        start_seed: Run StartSeed (uint32).
+        stage:      Stage index (0..13); clamped to 0..13.
+
+    Returns:
+        The uint32 stage seed.
+    """
+    index = max(0, min(int(stage), 13))
+    x = start_seed & _U32
+    for _ in range(index + 1):
+        x = xorshift_step(x, *SHIFTS["standard"])
+    return x
+
+
 def normalize(seed: int) -> float:
     """Normalize a uint32 seed value to [0, 1) float.
 

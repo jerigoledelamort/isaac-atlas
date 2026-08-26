@@ -61,7 +61,59 @@ the level is generated. Step 1 = StartSeed, step 2 = first generation decision.
 
 ---
 
-## Stage 2: Floorplan Generation — 🟡 In Progress
+## Stage 2: Floorplan Generation — 🟡 In Progress (structurally correct, RNG chain pending)
+
+### Repentance+ Level RNG (confirmed 25.08.2026)
+
+**The Level RNG uses shifts (5, 9, 7) — NOT the standard (3, 23, 25)!**
+
+From `Level::Init` (FUN_00744940):
+
+- `Level + 0x60B5` — Level RNG seed
+- `Level + 0x60B6/B7/B8` — shifts **(5, 9, 7)**
+- Seed = `Seeds.GetStageSeed(stage_id)` = `buffer[stage_id]` from the
+  global Seeds RNG (Game+0x1BB84, buffer at +0x18 = Game+0x1BB9C)
+- For Basement (stage_id=1): seed = `buffer[1]` = `xorshift^2(StartSeed)`
+
+`Level::Init` steps the RNG once immediately after setup.
+
+### Room Count (FUN_00740e10, levelgen_caller)
+
+```
+max_rooms = (stage_id * 10) / 3 + 5 + (rng & 1)
+```
+
+- Stage 1: `(1*10)/3 + 5 + (rng&1)` = 8 or 9
+- The BFS places up to max_rooms DEFAULT rooms; one dead-end is later
+  converted to BOSS, leaving max_rooms-1 DEFAULT rooms.
+- num_default = `(stage_id != 1) + 5 + 2` = 7 for stage 1 (+1 for
+  achievement 599, +1 for alt path).
+
+### Generation Flow (Repentance+)
+
+```
+Level::Init (FUN_00744940)
+  ├─ Set Level RNG (seed=stage_seed, shifts 5,9,7)
+  ├─ Step RNG once
+  ├─ FUN_00738650 (room-data cleanup)
+  ├─ FUN_00745b70 (room query)
+  ├─ ... (further init, unknown RNG steps)
+  ├─ FUN_007508c0 (floorplan generation, retry loop)
+  │    └─ FUN_0074fbe0  (5× anchor rooms + generation_loop)
+  │         └─ FUN_009adbb0 (DeadEndMaker)
+  │              └─ FUN_009b04d0 (generation_loop, BFS)
+  └─ FUN_00740e10 (levelgen_caller: room count, specials, retry)
+```
+
+### Dynamic verification (engine vs dump, 25.08.2026)
+
+With `num_initial_steps=19` the engine reproduces the dump's **14 rooms**
+with **all 8 room types** `[1,2,4,5,7,8,13,29]`, matching 8 of 14 grid
+indices and 3 rooms exactly (type+shape+doors). The BFS structure,
+dead-end BOSS, adjacent-specials placement, ULTRASECRET isolation and
+1/3 resize are all reproduced. Exact positions still diverge because the
+full RNG call chain (FUN_007508c0 → FUN_0074fbe0) consumes a
+non-fixed number of steps that depends on RNG values.
 
 ### Known Algorithm (from external research + decompilation)
 

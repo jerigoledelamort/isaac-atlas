@@ -1,0 +1,24 @@
+
+int * __thiscall FUN_007525e0(int *param_1,int *param_2)
+
+{
+  void *_Src;
+  size_t _Size;
+  void *_Dst;
+  
+  if (param_1 != param_2) {
+    _Src = (void *)*param_2;
+    _Size = param_2[1] - (int)_Src;
+    _Dst = (void *)*param_1;
+    if ((uint)(param_1[2] - (int)_Dst >> 2) < (uint)((int)_Size >> 2)) {
+      FUN_006a0d30((int)_Size >> 2);
+      _Dst = (void *)*param_1;
+    }
+    memmove(_Dst,_Src,_Size);
+    param_1[1] = (int)_Dst + _Size;
+  }
+  return param_1;
+}
+
+
+

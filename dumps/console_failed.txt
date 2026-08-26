@@ -1,0 +1,6 @@
+Repentance+ Console
+>seed
+G4GH 0LXX
+>lua local L=Game():GetLevel() print("FLOOR "..(L:GetStage()+1).." "..L:GetStageType()) for i=0,168 do local d=L:GetRoomByIdx(i) if d then local gi,rt=d:GetGridIndex(),d:GetRoomType() if gi>=0 and rt>=0 then local dd=d:GetDoors() local,db=0 if type(dd)=="number" then db=dd elseif type(dd)=="table" then for _,s in ipairs(dd) do db=db+s end end print(i.." "..rt.." "..d:GetShape().." "..d:GetVariant().." "..db.." "..d:GetSpawnSeed()) end end end
+FLOOR 2,0
+lua:1: attempt to call a nil value (method 'GetGridIndex')

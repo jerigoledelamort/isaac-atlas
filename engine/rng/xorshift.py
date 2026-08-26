@@ -215,6 +215,41 @@ class XorShiftRNG:
         return x & _U32
 
     # ------------------------------------------------------------------
+    # GetStageSeed / StageSeed array (FUN_00738280)
+    # ------------------------------------------------------------------
+
+    def get_stage_seed(self, stage: int) -> int:
+        """Return the stage seed for ``stage``.
+
+        Reproduces ``FUN_00738280`` (Seeds:GetStageSeed): the stage seeds
+        live in the same offset as the warmed-up RNG buffer (0x18) of the
+        global RNG (``Game+0x1BB84``), so::
+
+            GetStageSeed(stage) == buffer[stage]
+
+        and, because ``initialize()`` fills ``buffer[i] = xs^(i+1)(seed)``::
+
+            GetStageSeed(stage) == xorshift^(stage+1)(StartSeed)
+
+        Confirmed against a live 14-entry dump for seed ``X7RP F2GK``
+        (StartSeed = 0x90B1AD1D) on 25.08.2026: every entry matches
+        ``xs^(stage+1)(StartSeed)``.
+
+        Args:
+            stage: Stage index (0..13). Values outside 0..13 are clamped,
+                   matching the game's clamp to 13.
+
+        Returns:
+            The uint32 stage seed.
+        """
+        index = stage
+        if index < 0:
+            index = 0
+        if index > 13:
+            index = 13
+        return self.buffer[index]
+
+    # ------------------------------------------------------------------
     # Convenience
     # ------------------------------------------------------------------
 

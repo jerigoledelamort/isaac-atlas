@@ -1,0 +1,76 @@
+
+void __thiscall FUN_00753390(undefined4 *param_1,void *param_2,void *param_3,int param_4)
+
+{
+  size_t _Size;
+  void *_Dst;
+  int iVar1;
+  uint uVar2;
+  void *_Dst_00;
+  size_t _Size_00;
+  uint uVar3;
+  uint uVar4;
+  void *pvVar5;
+  size_t _Size_01;
+  uint local_14;
+  
+  _Size_00 = param_4 - (int)param_3;
+  pvVar5 = (void *)*param_1;
+  uVar4 = (int)_Size_00 >> 2;
+  _Dst = (void *)param_1[1];
+  if (uVar4 != 0) {
+    if ((uint)(param_1[2] - (int)_Dst >> 2) < uVar4) {
+      iVar1 = (int)_Dst - (int)pvVar5 >> 2;
+      if (0x3fffffffU - iVar1 < uVar4) {
+                    /* WARNING: Subroutine does not return */
+        FUN_00415bc0();
+      }
+      uVar2 = iVar1 + uVar4;
+      uVar3 = param_1[2] - (int)pvVar5 >> 2;
+      if (0x3fffffff - (uVar3 >> 1) < uVar3) {
+        local_14 = 0x3fffffff;
+      }
+      else {
+        uVar3 = (uVar3 >> 1) + uVar3;
+        local_14 = uVar2;
+        if (uVar2 <= uVar3) {
+          local_14 = uVar3;
+        }
+        if (0x3fffffff < local_14) {
+                    /* WARNING: Subroutine does not return */
+          FUN_0040cee0();
+        }
+      }
+      _Dst_00 = (void *)FUN_0040cf00();
+      iVar1 = (int)param_2 - (int)pvVar5 >> 2;
+      memmove((void *)((int)_Dst_00 + iVar1 * 4),param_3,_Size_00);
+      if ((uVar4 == 1) && (param_2 == _Dst)) {
+        memmove(_Dst_00,pvVar5,(int)_Dst - (int)pvVar5);
+      }
+      else {
+        memmove(_Dst_00,pvVar5,(int)param_2 - (int)pvVar5);
+        memmove((void *)((int)_Dst_00 + (iVar1 + uVar4) * 4),param_2,(int)_Dst - (int)param_2);
+      }
+      FID_conflict__Change_array(_Dst_00,uVar2,local_14);
+      return;
+    }
+    _Size = uVar4 * 4;
+    uVar3 = (int)_Dst - (int)param_2 >> 2;
+    if (uVar4 < uVar3) {
+      pvVar5 = (void *)((int)_Dst + uVar4 * -4);
+      memmove(_Dst,pvVar5,_Size);
+      _Size_01 = (int)pvVar5 - (int)param_2;
+      param_1[1] = (void *)(_Size + (int)_Dst);
+      memmove((void *)((int)_Dst - _Size_01),param_2,_Size_01);
+      memmove(param_2,param_3,_Size_00);
+      return;
+    }
+    memmove((void *)((int)param_2 + _Size),param_2,(int)_Dst - (int)param_2);
+    param_1[1] = (void *)((int)((int)param_2 + _Size) + uVar3 * 4);
+    memmove(param_2,param_3,_Size_00);
+  }
+  return;
+}
+
+
+

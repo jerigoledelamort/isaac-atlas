@@ -1,0 +1,570 @@
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* WARNING: Type propagation algorithm not settling */
+
+undefined1 __thiscall
+FUN_00741e60(undefined4 *param_1,uint param_2,uint param_3,undefined4 param_4,undefined4 param_5,
+            uint param_6)
+
+{
+  int *piVar1;
+  uint *puVar2;
+  char cVar3;
+  uint uVar4;
+  uint uVar5;
+  int iVar6;
+  undefined4 uVar7;
+  uint *puVar8;
+  undefined4 *******pppppppuVar9;
+  undefined4 uVar10;
+  undefined4 extraout_ECX;
+  int **ppiVar11;
+  undefined4 extraout_ECX_00;
+  undefined4 extraout_ECX_01;
+  int iVar12;
+  undefined1 uVar13;
+  undefined4 *puVar14;
+  void *pvVar15;
+  int iVar16;
+  int *piVar17;
+  undefined4 uVar18;
+  int *local_7c;
+  int *local_78;
+  uint local_70;
+  int local_6c;
+  undefined4 *local_68;
+  undefined4 local_64;
+  uint local_60;
+  size_t local_5c;
+  void *local_58;
+  size_t local_54;
+  uint local_50;
+  uint local_4c;
+  int *local_48;
+  int *local_44;
+  int local_40;
+  void *local_3c;
+  undefined4 *local_38;
+  uint local_34;
+  undefined4 *******local_30 [3];
+  undefined8 local_24;
+  uint local_1c;
+  uint local_18;
+  void *local_10;
+  undefined1 *puStack_c;
+  undefined4 local_8;
+  
+  local_8 = 0xffffffff;
+  puStack_c = &LAB_00afdc65;
+  local_10 = ExceptionList;
+  uVar4 = DAT_00bf93b4 ^ (uint)&stack0xfffffffc;
+  ExceptionList = &local_10;
+  local_64 = param_4;
+  local_34 = param_6;
+  local_60 = param_2;
+  local_4c = param_3;
+  local_18 = uVar4;
+  if (*(int *)(param_3 + 0x310) == 0) {
+    local_40 = FUN_00422830(*param_1,param_1[1],DAT_00c71678 + 0x1af70);
+    uVar5 = param_1[0x60b5];
+    if (uVar5 == 0) {
+                    /* WARNING: Subroutine does not return */
+      FUN_00a112c0(0x10,"RNG Seed is zero!\n",uVar4);
+    }
+    uVar5 = uVar5 >> ((byte)param_1[0x60b6] & 0x1f) ^ uVar5;
+    uVar5 = uVar5 << ((byte)param_1[0x60b7] & 0x1f) ^ uVar5;
+    param_1[0x60b5] = uVar5 >> ((byte)param_1[0x60b8] & 0x1f) ^ uVar5;
+    iVar6 = FUN_00739080();
+    if (iVar6 == 0) {
+                    /* WARNING: Subroutine does not return */
+      FUN_00a112c0(1,
+                   "[warn] could not find matching boss room (boss id: %d) for the current stage\n",
+                   local_40);
+    }
+    local_50 = FUN_009aef10(*(undefined4 *)(iVar6 + 0x48),iVar6 + 0x38,0);
+    if (local_50 == 0) {
+      ExceptionList = local_10;
+      return 0;
+    }
+    uVar18 = 0;
+    uVar10 = extraout_ECX;
+    uVar7 = FUN_007e90f0(extraout_ECX,0);
+    FUN_00738ab0(local_50,iVar6,uVar7,uVar10,uVar18);
+    iVar6 = param_1[0x60b3];
+    param_1[iVar6 * 0x2e + -0x18] = 1;
+    param_1[iVar6 * 0x2e + -0x19] = 1;
+    param_1[0x60c5] = param_1[0x60b3] + -1;
+  }
+  else {
+    local_5c = *(int *)(param_3 + 0x310) - 1;
+    if (-1 < (int)local_5c) {
+      local_50 = param_3 + local_5c * 0xc + 0x170;
+      local_68 = (undefined4 *)(local_5c * 0xb8 + param_3 + 0x78);
+      pvVar15 = (void *)0xffffffff;
+      do {
+        local_6c = FUN_007474a0(local_50,0);
+        local_40 = *(int *)(local_6c + 0x48);
+        if ((int)pvVar15 < 0) {
+          iVar6 = FUN_009aef10(local_40,local_6c + 0x38,0);
+          local_40 = iVar6;
+        }
+        else {
+          FUN_009b0b00(&local_24,
+                       *(undefined4 *)(*(int *)(param_2 + 0x364) + 4 + (int)pvVar15 * 0x48),1);
+          local_8 = 0;
+          iVar6 = local_24._4_4_;
+          iVar12 = local_40;
+          iVar16 = (int)local_24;
+          if ((int)local_24 != local_24._4_4_) {
+            do {
+              if (*(int *)(iVar16 + 0x18) == iVar12) {
+                cVar3 = FUN_009b0180(iVar16 + 8,*(int *)(iVar16 + 0x18));
+                if ((cVar3 != '\0') && (iVar6 = FUN_009b0440(iVar16 + 0x28), iVar6 < 2)) {
+                  FUN_009af980(iVar16);
+                  local_44 = (int *)(*(uint *)(iVar16 + 0x1c) & *(uint *)(local_6c + 0x38));
+                  if (local_44 == *(int **)(iVar16 + 0x1c)) {
+                    iVar6 = FUN_009b0330(iVar16);
+                    local_8 = 0xffffffff;
+                    local_40 = iVar6;
+                    FUN_007527b0();
+                    goto LAB_007420be;
+                  }
+                }
+                iVar6 = local_24._4_4_;
+                iVar12 = local_40;
+              }
+              iVar16 = iVar16 + 0x48;
+            } while (iVar16 != iVar6);
+          }
+          iVar6 = 0;
+          local_8 = 0xffffffff;
+          local_40 = 0;
+          FUN_007527b0();
+        }
+LAB_007420be:
+        if (iVar6 == 0) {
+          ExceptionList = local_10;
+          return 0;
+        }
+        uVar5 = param_1[0x60b5];
+        local_3c = *(void **)(iVar6 + 4);
+        if (uVar5 == 0) {
+                    /* WARNING: Subroutine does not return */
+          FUN_00a112c0(0x10,"RNG Seed is zero!\n");
+        }
+        uVar5 = uVar5 >> ((byte)param_1[0x60b6] & 0x1f) ^ uVar5;
+        uVar5 = uVar5 << ((byte)param_1[0x60b7] & 0x1f) ^ uVar5;
+        uVar5 = uVar5 >> ((byte)param_1[0x60b8] & 0x1f) ^ uVar5;
+        param_1[0x60b5] = uVar5;
+        FUN_00738ab0(iVar6,local_6c,uVar5,param_1[0x60b8],0);
+        puVar14 = local_68;
+        local_44 = (int *)0x1;
+        local_38 = param_1 + param_1[0x60b3] * 0x2e + -0x29;
+        local_38[0x11] = local_68[-0xd] | 1;
+        ppiVar11 = &local_44;
+        if ((int *)local_68[-0xe] != (int *)0x0) {
+          ppiVar11 = (int **)(local_68 + -0xe);
+        }
+        local_44 = local_38 + 0x1a;
+        local_38[0x10] = *ppiVar11;
+        if (local_44 != local_68 + -4) {
+          local_48 = (int *)local_68[-4];
+          local_54 = local_68[-3] - (int)local_48;
+          local_58 = (void *)*local_44;
+          local_70 = (int)local_54 >> 5;
+          if ((uint)(local_38[0x1c] - (int)local_58 >> 5) < local_70) {
+            FUN_005711a0(local_70);
+            local_58 = (void *)*local_44;
+          }
+          memmove(local_58,local_48,local_54);
+          local_44[1] = local_54 + (int)local_58;
+        }
+        if (local_38 + 0x1d != puVar14 + -1) {
+          FUN_007095c0(puVar14[-1],*puVar14,local_34);
+        }
+        local_48 = puVar14 + 2;
+        piVar17 = local_38 + 0x20;
+        if (piVar17 != local_48) {
+          iVar6 = *piVar17;
+          FID_conflict__Erase_tree<fuzzer::fuzzer_allocator<std::_Tree_node<fuzzer::TracePC::PCTableEntry_const*,void*>_>_>
+                    (piVar17,*(undefined4 *)(iVar6 + 4));
+          *(int *)(iVar6 + 4) = iVar6;
+          *(int *)iVar6 = iVar6;
+          *(int *)(iVar6 + 8) = iVar6;
+          local_38[0x21] = 0;
+          FUN_00709280(local_48,local_34);
+          puVar14 = local_68;
+        }
+        if (local_38 + 0x22 != puVar14 + 4) {
+          FUN_007095c0(puVar14[4],puVar14[5],local_34);
+        }
+        puVar14 = (undefined4 *)(local_6c + 0x38);
+        local_38[6] = *puVar14;
+        FUN_00741cf0();
+        FUN_009b1a00(local_40,puVar14);
+        local_5c = local_5c - 1;
+        local_50 = local_50 - 0xc;
+        local_68 = local_68 + -0x2e;
+        param_1[0x60c5] = param_1[0x60b3] + -1;
+        pvVar15 = local_3c;
+      } while (-1 < (int)local_5c);
+    }
+  }
+  local_58 = (void *)(*(int *)(local_4c + 0x314) + -1);
+  if (-1 < (int)local_58) {
+    local_54 = local_4c + ((int)local_58 + (*(int *)(local_4c + 0x314) + 0x5e) * 2) * 4;
+    puVar14 = (undefined4 *)(local_4c + 0x200 + (int)local_58 * 0xb8);
+    do {
+      iVar6 = FUN_007474a0(local_54,0);
+      local_3c = (void *)FUN_009ae0e0(*(undefined4 *)(iVar6 + 0x48),iVar6 + 0x38);
+      if (local_3c == (void *)0x0) {
+        ExceptionList = local_10;
+        return 0;
+      }
+      uVar5 = param_1[0x60b5];
+      if (uVar5 == 0) {
+                    /* WARNING: Subroutine does not return */
+        FUN_00a112c0(0x10,"RNG Seed is zero!\n",uVar4);
+      }
+      uVar5 = uVar5 >> ((byte)param_1[0x60b6] & 0x1f) ^ uVar5;
+      uVar5 = uVar5 << ((byte)param_1[0x60b7] & 0x1f) ^ uVar5;
+      uVar5 = uVar5 >> ((byte)param_1[0x60b8] & 0x1f) ^ uVar5;
+      param_1[0x60b5] = uVar5;
+      FUN_00738ab0(local_3c,iVar6,uVar5,param_1[0x60b8],0);
+      piVar17 = param_1 + param_1[0x60b3] * 0x2e + -0x29;
+      piVar17[0x11] = puVar14[-0xd];
+      piVar17[0x10] = puVar14[-0xe];
+      local_48 = piVar17;
+      if (piVar17 + 0x1a != puVar14 + -4) {
+        local_3c = (void *)puVar14[-4];
+        local_5c = puVar14[-3] - (int)local_3c;
+        local_44 = (int *)piVar17[0x1a];
+        local_50 = (int)local_5c >> 5;
+        if ((uint)(piVar17[0x1c] - (int)local_44 >> 5) < local_50) {
+          FUN_005711a0(local_50);
+          local_44 = (int *)piVar17[0x1a];
+        }
+        memmove(local_44,local_3c,local_5c);
+        piVar17[0x1b] = local_5c + (int)local_44;
+      }
+      if (piVar17 + 0x1d != puVar14 + -1) {
+        FUN_007095c0(puVar14[-1],*puVar14,local_34);
+      }
+      piVar1 = piVar17 + 0x20;
+      if (piVar1 != puVar14 + 2) {
+        iVar6 = *piVar1;
+        FID_conflict__Erase_tree<fuzzer::fuzzer_allocator<std::_Tree_node<fuzzer::TracePC::PCTableEntry_const*,void*>_>_>
+                  (piVar1,*(undefined4 *)(iVar6 + 4));
+        piVar17 = local_48;
+        *(int *)(iVar6 + 4) = iVar6;
+        *(int *)iVar6 = iVar6;
+        *(int *)(iVar6 + 8) = iVar6;
+        local_48[0x21] = 0;
+        FUN_00709280(puVar14 + 2,local_34);
+      }
+      if (piVar17 + 0x22 != puVar14 + 4) {
+        FUN_007095c0(puVar14[4],puVar14[5],local_34);
+      }
+      FUN_00741cf0();
+      puVar14 = puVar14 + -0x2e;
+      local_58 = (void *)((int)local_58 + -1);
+      local_54 = local_54 - 0xc;
+    } while (-1 < (int)local_58);
+  }
+  FUN_009af0e0(&local_7c);
+  local_8 = 1;
+  piVar17 = local_7c;
+  if (local_7c != local_78) {
+    do {
+      iVar6 = *piVar17;
+      if (((*(int *)(iVar6 + 8) == DAT_00c5d088) && (*(int *)(iVar6 + 0xc) == DAT_00c5d08c)) &&
+         (*(int *)(iVar6 + 0x40) == 0)) {
+        local_3c = (void *)(iVar6 + 0x1c);
+        uVar5 = param_1[0x60b5];
+        local_48 = *(int **)(iVar6 + 0x18);
+        if (uVar5 == 0) {
+                    /* WARNING: Subroutine does not return */
+          FUN_00a112c0(0x10,"RNG Seed is zero!\n",uVar4);
+        }
+        uVar5 = uVar5 >> ((byte)param_1[0x60b6] & 0x1f) ^ uVar5;
+        uVar5 = uVar5 << ((byte)param_1[0x60b7] & 0x1f) ^ uVar5;
+        uVar5 = uVar5 >> ((byte)param_1[0x60b8] & 0x1f) ^ uVar5;
+        param_1[0x60b5] = uVar5;
+        iVar6 = FUN_0082c7d0(uVar5,1,0x24,1,local_48,0,0xffffffff,0,0,local_3c,0,0xffffffff);
+        uVar10 = extraout_ECX_00;
+        if (iVar6 == 0) {
+          uVar13 = 0;
+          goto LAB_00742bdc;
+        }
+      }
+      else {
+        local_3c = (void *)(iVar6 + 0x1c);
+        uVar5 = param_1[0x60b5];
+        local_48 = *(int **)(iVar6 + 0x18);
+        if (uVar5 == 0) {
+                    /* WARNING: Subroutine does not return */
+          FUN_00a112c0(0x10,"RNG Seed is zero!\n",uVar4);
+        }
+        uVar5 = uVar5 >> ((byte)param_1[0x60b6] & 0x1f) ^ uVar5;
+        uVar5 = uVar5 << ((byte)param_1[0x60b7] & 0x1f) ^ uVar5;
+        uVar5 = uVar5 >> ((byte)param_1[0x60b8] & 0x1f) ^ uVar5;
+        param_1[0x60b5] = uVar5;
+        iVar6 = FUN_0082c7d0(uVar5,1,0x24,1,local_48,0,0xffffffff,1,local_34,local_3c,local_64,
+                             0xffffffff);
+        uVar10 = extraout_ECX_01;
+        if (iVar6 == 0) {
+          uVar10 = FUN_008295c0();
+          FUN_00829500(local_30,0x14);
+          local_8 = CONCAT31(local_8._1_3_,2);
+          pppppppuVar9 = local_30;
+          if (0xf < local_1c) {
+            pppppppuVar9 = local_30[0];
+          }
+                    /* WARNING: Subroutine does not return */
+          FUN_00a112c0(1,"failed to get room %s %s %d\n",pppppppuVar9,uVar10,local_64);
+        }
+      }
+      FUN_00738ab0(*piVar17,iVar6,param_1[0x60b5],uVar10,0);
+      piVar17 = piVar17 + 1;
+    } while (piVar17 != local_78);
+  }
+  pvVar15 = ThreadLocalStoragePointer;
+  local_38 = (undefined4 *)(DAT_00c71678 + 0x18910);
+  if ((*(int *)(*(int *)ThreadLocalStoragePointer + 0xc) < DAT_00c8108c) &&
+     (FUN_00aef29d(&DAT_00c8108c), DAT_00c8108c == -1)) {
+    local_8._0_1_ = 3;
+    FUN_006ef590();
+    _atexit(FUN_00b15b30);
+    local_8 = CONCAT31(local_8._1_3_,1);
+    FUN_00aef253(&DAT_00c8108c);
+  }
+  puVar2 = param_1 + 0x60b5;
+  FUN_00428940(puVar2);
+  uVar4 = *puVar2;
+  local_34 = 0;
+  if (uVar4 == 0) {
+                    /* WARNING: Subroutine does not return */
+    FUN_00a112c0(0x10,"RNG Seed is zero!\n");
+  }
+  uVar4 = uVar4 >> ((byte)param_1[0x60b6] & 0x1f) ^ uVar4;
+  uVar4 = uVar4 << ((byte)param_1[0x60b7] & 0x1f) ^ uVar4;
+  uVar4 = uVar4 >> ((byte)param_1[0x60b8] & 0x1f) ^ uVar4;
+  *puVar2 = uVar4;
+  local_34 = FUN_0082c7d0(uVar4,1,0,3,0xd,0,0xffffffff,1,10,&local_34,0xffffffff,0xffffffff);
+  iVar6 = *(int *)pvVar15;
+  if (*(int *)(iVar6 + 0xc) < DAT_00c8108c) {
+    FUN_00aef29d(&DAT_00c8108c);
+    if (DAT_00c8108c == -1) {
+      local_8._0_1_ = 4;
+      FUN_006ef590();
+      _atexit(FUN_00b15b30);
+      local_8 = CONCAT31(local_8._1_3_,1);
+      FUN_00aef253(&DAT_00c8108c);
+    }
+    iVar6 = *(int *)pvVar15;
+  }
+  puVar8 = &DAT_00c810a0;
+  if ((uint)param_1[0x60c3] < 3) {
+    puVar8 = param_1 + 0x5b51;
+  }
+  *puVar8 = local_34;
+  if ((*(int *)(iVar6 + 0xc) < DAT_00c8108c) && (FUN_00aef29d(&DAT_00c8108c), DAT_00c8108c == -1)) {
+    local_8._0_1_ = 5;
+    FUN_006ef590();
+    _atexit(FUN_00b15b30);
+    local_8 = CONCAT31(local_8._1_3_,1);
+    FUN_00aef253(&DAT_00c8108c);
+  }
+  FUN_00428940(puVar2);
+  uVar4 = *puVar2;
+  local_34 = 0;
+  if (uVar4 == 0) {
+                    /* WARNING: Subroutine does not return */
+    FUN_00a112c0(0x10,"RNG Seed is zero!\n");
+  }
+  uVar4 = uVar4 >> ((byte)param_1[0x60b6] & 0x1f) ^ uVar4;
+  uVar4 = uVar4 << ((byte)param_1[0x60b7] & 0x1f) ^ uVar4;
+  uVar4 = uVar4 >> ((byte)param_1[0x60b8] & 0x1f) ^ uVar4;
+  *puVar2 = uVar4;
+  local_34 = FUN_0082c7d0(uVar4,1,0,0x16,0xd,0,0xffffffff,1,10,&local_34,0xffffffff,0);
+  iVar6 = *(int *)pvVar15;
+  if (*(int *)(iVar6 + 0xc) < DAT_00c8108c) {
+    FUN_00aef29d(&DAT_00c8108c);
+    if (DAT_00c8108c == -1) {
+      local_8._0_1_ = 6;
+      FUN_006ef590();
+      _atexit(FUN_00b15b30);
+      local_8 = CONCAT31(local_8._1_3_,1);
+      FUN_00aef253(&DAT_00c8108c);
+    }
+    iVar6 = *(int *)pvVar15;
+  }
+  puVar8 = &DAT_00c810a0;
+  if ((uint)param_1[0x60c3] < 3) {
+    puVar8 = param_1 + 0x5c09;
+  }
+  *puVar8 = local_34;
+  if ((*(int *)(iVar6 + 0xc) < DAT_00c8108c) && (FUN_00aef29d(&DAT_00c8108c), DAT_00c8108c == -1)) {
+    local_8._0_1_ = 7;
+    FUN_006ef590();
+    _atexit(FUN_00b15b30);
+    local_8 = CONCAT31(local_8._1_3_,1);
+    FUN_00aef253(&DAT_00c8108c);
+  }
+  FUN_00428940(puVar2);
+  uVar4 = *puVar2;
+  local_34 = 0;
+  if (uVar4 == 0) {
+                    /* WARNING: Subroutine does not return */
+    FUN_00a112c0(0x10,"RNG Seed is zero!\n");
+  }
+  uVar4 = uVar4 >> ((byte)param_1[0x60b6] & 0x1f) ^ uVar4;
+  uVar4 = uVar4 << ((byte)param_1[0x60b7] & 0x1f) ^ uVar4;
+  uVar4 = uVar4 >> ((byte)param_1[0x60b8] & 0x1f) ^ uVar4;
+  *puVar2 = uVar4;
+  local_34 = FUN_0082c7d0(uVar4,1,0,0x10,0xd,0,0xffffffff,1,10,&local_34,0xffffffff,0);
+  if ((*(int *)(*(int *)pvVar15 + 0xc) < DAT_00c8108c) &&
+     (FUN_00aef29d(&DAT_00c8108c), DAT_00c8108c == -1)) {
+    local_8._0_1_ = 8;
+    FUN_006ef590();
+    _atexit(FUN_00b15b30);
+    local_8 = CONCAT31(local_8._1_3_,1);
+    FUN_00aef253(&DAT_00c8108c);
+  }
+  puVar8 = &DAT_00c810a0;
+  if ((uint)param_1[0x60c3] < 3) {
+    puVar8 = param_1 + 0x5bad;
+  }
+  *puVar8 = local_34;
+  if ((*(char *)(DAT_00c7169c + 0xe4) == '\0') &&
+     (((*(int *)(DAT_00c7169c + 8) != 2 || (DAT_00c71678 == 0)) ||
+      ((*(int *)(DAT_00c71678 + 0x26630) == 0 && (*(char *)(DAT_00c71678 + 0x26589) == '\0')))))) {
+    local_4c = 1;
+  }
+  else {
+    local_4c = 2;
+  }
+  if ((*(char *)(DAT_00c7169c + 0xe5) == '\0') &&
+     (((*(int *)(DAT_00c7169c + 8) != 2 || (DAT_00c71678 == 0)) ||
+      ((*(int *)(DAT_00c71678 + 0x26630) == 0 && (*(char *)(DAT_00c71678 + 0x26589) == '\0')))))) {
+    local_60 = 1;
+  }
+  else {
+    local_60 = 2;
+  }
+  if ((*(char *)(DAT_00c7169c + 0xe6) != '\0') ||
+     (((*(int *)(DAT_00c7169c + 8) == 2 && (DAT_00c71678 != 0)) &&
+      ((*(int *)(DAT_00c71678 + 0x26630) != 0 || (*(char *)(DAT_00c71678 + 0x26589) != '\0')))))) {
+    local_4c = local_4c + 1;
+  }
+  uVar4 = *puVar2;
+  if (uVar4 == 0) {
+                    /* WARNING: Subroutine does not return */
+    FUN_00a112c0(0x10,"RNG Seed is zero!\n");
+  }
+  uVar4 = uVar4 >> ((byte)param_1[0x60b6] & 0x1f) ^ uVar4;
+  local_24 = 0x300000003;
+  uVar4 = uVar4 << ((byte)param_1[0x60b7] & 0x1f) ^ uVar4;
+  uVar4 = uVar4 >> ((byte)param_1[0x60b8] & 0x1f) ^ uVar4;
+  local_64 = 0x1a;
+  *puVar2 = uVar4;
+  pvVar15 = ThreadLocalStoragePointer;
+  if (uVar4 == 0) {
+                    /* WARNING: Subroutine does not return */
+    FUN_00a112c0(0x10,"RNG Seed is zero!\n");
+  }
+  uVar4 = uVar4 >> 3 ^ uVar4;
+  uVar4 = uVar4 << 3 ^ uVar4;
+  uVar4 = uVar4 >> 0x1a ^ uVar4;
+  local_34 = uVar4 % local_4c;
+  if (uVar4 == 0) {
+                    /* WARNING: Subroutine does not return */
+    FUN_00a112c0(0x10,"RNG Seed is zero!\n");
+  }
+  uVar4 = uVar4 >> 3 ^ uVar4;
+  uVar4 = uVar4 << 3 ^ uVar4;
+  local_34 = local_34 + (uVar4 >> 0x1a ^ uVar4) % local_60;
+  if ((*(int *)(*(int *)ThreadLocalStoragePointer + 0xc) < DAT_00c8108c) &&
+     (FUN_00aef29d(&DAT_00c8108c), DAT_00c8108c == -1)) {
+    local_8._0_1_ = 9;
+    FUN_006ef590();
+    _atexit(FUN_00b15b30);
+    local_8 = CONCAT31(local_8._1_3_,1);
+    FUN_00aef253(&DAT_00c8108c);
+  }
+  FUN_00428940(puVar2);
+  uVar4 = *puVar2;
+  local_3c = (void *)0x0;
+  if (uVar4 == 0) {
+                    /* WARNING: Subroutine does not return */
+    FUN_00a112c0(0x10,"RNG Seed is zero!\n");
+  }
+  uVar4 = uVar4 >> ((byte)param_1[0x60b6] & 0x1f) ^ uVar4;
+  uVar4 = uVar4 << ((byte)param_1[0x60b7] & 0x1f) ^ uVar4;
+  uVar4 = uVar4 >> ((byte)param_1[0x60b8] & 0x1f) ^ uVar4;
+  *puVar2 = uVar4;
+  local_34 = FUN_0082c7d0(uVar4,1,0,2,0xd,0,0xffffffff,1,10,&local_3c,local_34,0xffffffff);
+  if ((*(int *)(*(int *)pvVar15 + 0xc) < DAT_00c8108c) &&
+     (FUN_00aef29d(&DAT_00c8108c), DAT_00c8108c == -1)) {
+    local_8._0_1_ = 10;
+    FUN_006ef590();
+    _atexit(FUN_00b15b30);
+    local_8 = CONCAT31(local_8._1_3_,1);
+    FUN_00aef253(&DAT_00c8108c);
+  }
+  puVar8 = &DAT_00c810a0;
+  if ((uint)param_1[0x60c3] < 3) {
+    puVar8 = param_1 + 0x5d4b;
+  }
+  *puVar8 = local_34;
+  uVar4 = *puVar2;
+  if (uVar4 == 0) {
+                    /* WARNING: Subroutine does not return */
+    FUN_00a112c0(0x10,"RNG Seed is zero!\n");
+  }
+  uVar4 = uVar4 >> ((byte)param_1[0x60b6] & 0x1f) ^ uVar4;
+  uVar4 = uVar4 << ((byte)param_1[0x60b7] & 0x1f) ^ uVar4;
+  iVar6 = *(int *)pvVar15;
+  *puVar2 = uVar4 >> ((byte)param_1[0x60b8] & 0x1f) ^ uVar4;
+  if ((*(int *)(iVar6 + 0xc) < DAT_00c8108c) && (FUN_00aef29d(&DAT_00c8108c), DAT_00c8108c == -1)) {
+    local_8._0_1_ = 0xb;
+    FUN_006ef590();
+    _atexit(FUN_00b15b30);
+    local_8 = CONCAT31(local_8._1_3_,1);
+    FUN_00aef253(&DAT_00c8108c);
+  }
+  FUN_00428940(puVar2);
+  uVar4 = *puVar2;
+  local_34 = 0;
+  if (uVar4 == 0) {
+                    /* WARNING: Subroutine does not return */
+    FUN_00a112c0(0x10,"RNG Seed is zero!\n");
+  }
+  uVar4 = uVar4 >> ((byte)param_1[0x60b6] & 0x1f) ^ uVar4;
+  uVar4 = uVar4 << ((byte)param_1[0x60b7] & 0x1f) ^ uVar4;
+  uVar4 = uVar4 >> ((byte)param_1[0x60b8] & 0x1f) ^ uVar4;
+  *puVar2 = uVar4;
+  uVar10 = FUN_0082c7d0(uVar4,1,0,0xf,0xd,0,0xffffffff,1,10,&local_34,1,0xffffffff);
+  if ((*(int *)(*(int *)pvVar15 + 0xc) < DAT_00c8108c) &&
+     (FUN_00aef29d(&DAT_00c8108c), DAT_00c8108c == -1)) {
+    local_8 = CONCAT31(local_8._1_3_,0xc);
+    FUN_006ef590();
+    _atexit(FUN_00b15b30);
+    FUN_00aef253(&DAT_00c8108c);
+  }
+  if ((uint)param_1[0x60c3] < 3) {
+    param_1 = param_1 + 0x5e31;
+  }
+  else {
+    param_1 = &DAT_00c810a0;
+  }
+  *param_1 = uVar10;
+  uVar13 = 1;
+LAB_00742bdc:
+  FID_conflict__Tidy();
+  ExceptionList = local_10;
+  return uVar13;
+}
+
+
+

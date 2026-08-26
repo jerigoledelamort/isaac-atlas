@@ -9,7 +9,7 @@ from .mt19937 import MT19937
 from .xorshift import XorShiftRNG, RNGNotInitializedError, RNGSeedZeroError
 from .helpers import (
     make_rng, random_float, random_int, random_chance,
-    weighted_pick, xorshift_step, normalize, SHIFTS,
+    weighted_pick, xorshift_step, stage_seed, normalize, SHIFTS,
 )
 
 __all__ = [
@@ -18,5 +18,5 @@ __all__ = [
     "RNGNotInitializedError",
     "RNGSeedZeroError",
     "make_rng", "random_float", "random_int", "random_chance",
-    "weighted_pick", "xorshift_step", "normalize", "SHIFTS",
+    "weighted_pick", "xorshift_step", "stage_seed", "normalize", "SHIFTS",
 ]

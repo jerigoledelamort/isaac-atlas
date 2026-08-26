@@ -1,0 +1,73 @@
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+
+void __thiscall FUN_00738650(int param_1,char param_2)
+
+{
+  int iVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  uint uVar4;
+  int *piVar5;
+  int local_4c [14];
+  uint local_14;
+  void *local_10;
+  undefined1 *puStack_c;
+  undefined4 local_8;
+  
+  local_8 = 0xffffffff;
+  puStack_c = &LAB_00afd8e1;
+  local_10 = ExceptionList;
+  uVar2 = DAT_00bf93b4 ^ (uint)&stack0xfffffffc;
+  ExceptionList = &local_10;
+  piVar5 = (int *)(param_1 + 0x14);
+  uVar4 = 0;
+  local_14 = uVar2;
+  do {
+    if ((param_2 != '\0') || (uVar4 != 0x20e)) {
+      uVar3 = FUN_006ef590(uVar2);
+      FUN_007387d0(uVar3);
+      FUN_00708e20();
+      FID_conflict__Erase_tree<fuzzer::fuzzer_allocator<std::_Tree_node<fuzzer::TracePC::PCTableEntry_const*,void*>_>_>
+                (local_4c,*(undefined4 *)(local_4c[0] + 4));
+      FUN_00aef15c(local_4c[0],0x14);
+      FUN_00708e20();
+      FUN_00708f90();
+      piVar5[2] = uVar4;
+      if (0x1fa < uVar4) {
+        piVar5[1] = 0x1fa - uVar4;
+        *piVar5 = 0x1fa - uVar4;
+      }
+    }
+    uVar4 = uVar4 + 1;
+    piVar5 = piVar5 + 0x2e;
+  } while (uVar4 < 0x20f);
+  if (*(int *)(*(int *)ThreadLocalStoragePointer + 0xc) < DAT_00c8108c) {
+    FUN_00aef29d(&DAT_00c8108c);
+    if (DAT_00c8108c == -1) {
+      local_8 = 0;
+      FUN_006ef590(uVar2);
+      _atexit(FUN_00b15b30);
+      FUN_00aef253(&DAT_00c8108c);
+    }
+  }
+  if (*(uint *)(param_1 + 0x1830c) < 3) {
+    piVar5 = (int *)(param_1 + 0x17a8c);
+  }
+  else {
+    piVar5 = &DAT_00c810f8;
+  }
+  uVar2 = 0;
+  do {
+    iVar1 = *(int *)(*piVar5 + uVar2);
+    if ((iVar1 == 0x12) || (iVar1 == 0x11)) {
+      *(undefined4 *)(*piVar5 + uVar2) = 0;
+    }
+    uVar2 = uVar2 + 0x20;
+  } while (uVar2 < 0x3800);
+  ExceptionList = local_10;
+  return;
+}
+
+
+
